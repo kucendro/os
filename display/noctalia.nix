@@ -92,7 +92,7 @@ in
 
     settings = {
       shell = {
-        avatar_path = "${inputs.secrets}/ondra_furrik.png";
+        avatar_path = "${inputs.secrets}/jensen.jpg";
         lang = "en";
         telemetry_enabled = false;
         clipboard_enabled = true;

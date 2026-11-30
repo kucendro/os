@@ -40,6 +40,7 @@
       gnome-music
       gnome-sound-recorder
       gnome-calendar
+      mongodb-compass
       nwg-displays
       adwaita-icon-theme
       gnome-keyring

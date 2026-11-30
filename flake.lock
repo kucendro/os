@@ -471,12 +471,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1794844460,
+        "lastModified": 1796067265,
         "lfs": true,
-        "narHash": "sha256-OU4efxbgxiGElSB8uyS8Fh+dS2KwdQVSadVwYerMq4U=",
+        "narHash": "sha256-mdGCJeosDpUaNIfaIUb/Y32/a3Z3CPFz3VvZmNTALHI=",
         "ref": "refs/heads/main",
-        "rev": "8b8fed8d32849378e7f6fe12d6508b8d188320ba",
-        "revCount": 83,
+        "rev": "77a40f689db07a79bac986e9a8720fc01e70340a",
+        "revCount": 84,
         "type": "git",
         "url": "ssh://git@nas:2222/kucendro/portfolio.git"
       },

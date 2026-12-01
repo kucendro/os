@@ -63,6 +63,8 @@ nixdiag.lib.mkDocs {
     # phone = "${theme}";
     "img/boot.png" = ../display/boot.png;
     "img/nixdiag.svg" = "${nixdiag}/assets/logo.svg";
+    "papers/maturita/pdf/preview.png" = ../papers/maturita/pdf/preview.png;
+    "papers/maturita/pdf/main.pdf" = ../papers/maturita/pdf/main.pdf;
   };
   closures = true;
 }

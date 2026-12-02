@@ -321,11 +321,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794938126,
-        "narHash": "sha256-RDfuAKgwNODrPmiOHMdQZPhWWKYWe3CwmDa40iiHeaA=",
+        "lastModified": 1796225771,
+        "narHash": "sha256-5u3Xo8c5nWdx+g6wpU+ZC1Bb6zZ/ccC8gU6azKteBKg=",
         "owner": "kucendro",
         "repo": "nixdiag",
-        "rev": "43eb923b379ae4fc6edca8a8872ff538fd12f9f4",
+        "rev": "b12e1cd341a4c71cb4e076950c1442e27eea487e",
         "type": "github"
       },
       "original": {

@@ -550,11 +550,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796033934,
-        "narHash": "sha256-AyZEeS91lpgvPav4lIo97cx6UDS90qrybRMq2dd9xa0=",
+        "lastModified": 1796224821,
+        "narHash": "sha256-VBUIy0HM08m7ZZy9AoUOTfNbb9umwyymPapJf9XV+EA=",
         "ref": "refs/heads/main",
-        "rev": "563c6ca61b3b2e6183f9b27ba5d5fc5f25dc5d02",
-        "revCount": 37,
+        "rev": "8e4f2c594bd64db0a7ee61b55c4dafdbf488e296",
+        "revCount": 38,
         "type": "git",
         "url": "ssh://git@nas:2222/kucendro/secrets.git"
       },

@@ -43,6 +43,9 @@ in
   flashcards = {
     address = nas "anki-sync-server";
   };
+  n8n = {
+    address = nas "n8n";
+  };
   #shelf = {
   #  address = nas "calibre-web";
   #};

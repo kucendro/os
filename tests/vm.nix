@@ -12,7 +12,15 @@ let
   socket = expose: "${if expose.udp then "udp" else "tcp"}/${toString expose.port}";
 
   pubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2emJ0xYTyw8Su01xsxl/lPvRqqvHvCFQMAxeak5com vm";
-  fake = name: if lib.hasSuffix "pubkey" name then pubkey else "vm";
+  bcrypt = "$2b$12$dFzjaZAgl1g9FMdVC0wa8uZ.DHhHCFlfCy5vJnMUvtWUNYi64Ci06";
+  fake =
+    name:
+    if lib.hasSuffix "pubkey" name then
+      pubkey
+    else if lib.hasSuffix "bcrypt" name then
+      bcrypt
+    else
+      "vm";
   install =
     file: content:
     let

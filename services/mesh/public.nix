@@ -23,6 +23,13 @@ let
         "= /.well-known/oauth-protected-resource"
       ];
     };
+    n8n = {
+      address = nas "n8n";
+      paths = [
+        "/webhook/"
+        "/webhook-test/"
+      ];
+    };
   };
 
   alts = lib.concatMap (d: [

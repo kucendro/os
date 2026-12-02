@@ -32,6 +32,7 @@
     ../../services/opencode.nix
     ../../services/karakeep.nix
     ../../services/flashcards.nix
+    ../../services/n8n.nix
     # ../../services/calibre-web.nix
     # ../../services/remarkable.nix
     ../../services/lazybaka.nix

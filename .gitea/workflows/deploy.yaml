@@ -32,6 +32,9 @@ jobs:
       - name: CHECK FLAKE & BUILDING
         run: nix --extra-experimental-features "nix-command flakes" flake check -L
 
+      - name: ROOT BUILD OUTPUTS
+        run: nix --extra-experimental-features "nix-command flakes" build --out-link /var/lib/gitea-runner/last-build .#ci
+
       - name: ARCHIVE FLAKE INPUTS
         run: |
           set -euo pipefail

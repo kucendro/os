@@ -210,6 +210,17 @@
         )
       );
 
+      ci =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.linkFarm "ci" {
+          checks = pkgs.linkFarm "checks" self.checks.x86_64-linux;
+          hosts = pkgs.linkFarm "hosts" (
+            nixpkgs.lib.mapAttrs (_: host: host.config.system.build.toplevel) self.nixosConfigurations
+          );
+        };
+
       apps = nixpkgs.lib.genAttrs systems (
         import ./flake/apps.nix {
           inherit nixpkgs me self;

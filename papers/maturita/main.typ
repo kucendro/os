@@ -130,7 +130,7 @@ Výsledkem je, že každá sestavená konfigurace je samostatnou generací syst�
 
 Stejný model přebírá i GNU Guix, čistě funkcionální správce balíčků určený pro celou distribuci GNU/Linux. Staví na nízkoúrovňové vrstvě pro sestavování a nasazování ze systému Nix a jako programovací rozhraní používá jazyk Scheme @courtes2013. Transakčním aktualizacím a návratu podléhá i celková konfigurace systému Guix @guixmanual.
 
-K Nixu se ale autor nedostal systematickým srovnáním všech výše popsaných možností. Doporučil mu ho kolega a k celému přístupu se tak dostal spíše náhodou. Výhody popsané v této kapitole zjišťoval až postupně, při jeho používání. Analýzu v této kapitole proto nelze číst jako zdůvodnění rozhodnutí, které předcházelo realizaci. Je spíše zpětným ověřením, že volba, ke které autor dospěl zčásti náhodou, obstojí i ve srovnání s alternativami.
+K Nixu se ale autor nedostal systematickým srovnáním všech výše popsaných možností. Doporučil mu ho kolega a k celému přístupu se tak dostal spíše náhodou. Výhody popsané v této kapitole zjišťoval až postupně, při jeho používání a v září 2026 také na konferenci NixCon v Krakově, setkání uživatelů a vývojářů Nixu (příloha 2). Analýzu v této kapitole proto nelze číst jako zdůvodnění rozhodnutí, které předcházelo realizaci. Je spíše zpětným ověřením, že volba, ke které autor dospěl zčásti náhodou, obstojí i ve srovnání s alternativami.
 
 Pro úplnost je třeba zmínit i nevýhody. Jazyk Nix a celý model vyžadují nemalé úsilí, než jim člověk porozumí. Rozhraní flakes je, jak bylo zmíněno, stále experimentální @nixflake. A konečně, neměnné jsou podle autorů NixOS statické části systému @dolstra2010. Data, která systém vytváří za běhu (například databáze nebo soubory uživatelů), generace nepokrývají a vyžadují vlastní řešení. Jak autor tyto principy využívá při stavbě vlastní infrastruktury, včetně síťového propojení jednotlivých strojů a zálohování dat, popisují následující kapitoly.
 
@@ -210,16 +210,6 @@ Druhým nástrojem je Beszel, jednoduchý monitoring složený z centrální apl
   caption: [Přehled stavu strojů v aplikaci Beszel. Zdroj: vlastní snímek obrazovky.],
 ) <obr-beszel>
 
-=== Home Assistant
-
-Chytrá domácnost je ovládána přes Home Assistant, který běží na domácím serveru jako běžná služba NixOS, nikoli v kontejneru. Kromě automatizací v něm byl připraven ovládací panel s půdorysem pokoje, na kterém je vidět stav světel, dveří a okna (@obr-ha[obrázek]).
-
-#figure(
-  image("figures/img/home-assistant.png", width: 60%),
-  placement: auto,
-  caption: [Ovládací panel Home Assistantu s půdorysem pokoje. Zdroj: vlastní snímek obrazovky.],
-) <obr-ha>
-
 === nixdiag
 
 Aby měla infrastruktura vždy aktuální dokumentaci, byl v jazyce Rust vytvořen vlastní nástroj nixdiag, který je volně dostupný na GitHubu#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech strojů z repozitáře a vygeneruje z nich webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace, není nutné ji udržovat ručně a odpovídá vždy aktuální verzi repozitáře.
@@ -243,9 +233,17 @@ Aby měla infrastruktura vždy aktuální dokumentaci, byl v jazyce Rust vytvoř
 
 Tato dokumentace je sázena v systému Typst. Text se píše do obyčejného textového souboru s jednoduchými značkami a překládá se do PDF. Dokumentace tak leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví jedním příkazem. Schémata v práci jsou zapsána přímo v Typstu jako kód.
 
+== Inference
+
+Inferencí se rozumí spouštění již natrénovaného jazykového modelu. V této práci byly jazykové modely využívány primárně k ladění (angl. _debugging_).
+
+=== Anthropic
+
+Využívány byly modely Claude od společnosti Anthropic. Inference probíhá na jejích serverech, nikoli na vlastní infrastruktuře, což je vědomou výjimkou z principu, na kterém práce stojí.
+
 === Claude Code
 
-Při psaní konfigurace, hledání chyb, dohledávání zdrojů a úpravách textu této práce byl využíván asistent s umělou inteligencí Claude Code od společnosti Anthropic, který pracuje v terminálu přímo nad repozitářem. Změny konfigurace, na kterých se podílel, procházejí stejným sestavením a testy jako všechny ostatní.
+Modely byly využívány přes program Claude Code, který pracuje v terminálu přímo nad repozitářem. Kromě ladění pomáhal s konfigurací, rešerší a vizualizacemi. Změny konfigurace, na kterých se podílel, procházejí stejnými testy jako všechny ostatní.
 
 == Zařízení
 
@@ -281,21 +279,6 @@ K domácímu serveru je přes USB připojen adaptér Home Assistant Connect ZBT-
 === 3D tiskárna Bambu Lab P1P
 
 Na 3D tiskárně Bambu Lab P1P, která tiskne z plastové struny, byly vytištěny díly pro domácí server.
-
-== Konference NixCon
-
-V září 2026 byla navštívena konference NixCon v Krakově, setkání uživatelů a vývojářů Nixu. Levý snímek na @obr-nixcon[obrázku] zachycuje sál během prezentace služby nixbuild.net, která je v této práci využívána pro vzdálené sestavování. Prostřední a pravý snímek pocházejí z přednášek, které ukazovaly, jak Nix používají firmy v praxi: jak ho kombinují s nástrojem Bazel, kterému se věnuje analýza, a jak poskytovatel hostingu Flying Circus staví fyzickou síť pro své servery.
-
-#figure(
-  grid(
-    columns: 3,
-    gutter: 0.3cm,
-    image("figures/img/nixcon-sal.jpg", width: 100%),
-    image("figures/img/nixcon-bazel.jpg", width: 100%),
-    image("figures/img/nixcon-flyingcircus.jpg", width: 100%),
-  ),
-  caption: [Konference NixCon 2026. Zdroj: vlastní fotografie.],
-) <obr-nixcon>
 
 #heading(numbering: none)[Závěr]
 
@@ -347,4 +330,25 @@ Popište význam projektu, zdůvodněte problémy při řešení daného tématu
 
 #heading(numbering: none)[Přílohy]
 
-Use case diagram
+#[
+  #set par(first-line-indent: 0pt)
+  + Use case diagram
+  + Fotografie z konference NixCon 2026
+]
+
+#pagebreak()
+
+#heading(level: 2, numbering: none, outlined: false)[Příloha 2: Fotografie z konference NixCon 2026]
+
+V září 2026 byla navštívena konference NixCon v Krakově, setkání uživatelů a vývojářů Nixu. Horní snímek na @obr-nixcon[obrázku] zachycuje sál během prezentace služby nixbuild.net, která je v této práci využívána pro vzdálené sestavování. Dolní snímky pocházejí z přednášek, které ukazovaly, jak Nix používají firmy v praxi: vlevo z přednášky o jeho kombinaci s nástrojem Bazel, kterému se věnuje analýza, vpravo z přednášky o tom, jak poskytovatel hostingu Flying Circus staví fyzickou síť pro své servery.
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 0.3cm,
+    grid.cell(colspan: 2, align: center, image("figures/img/nixcon-sal.jpg", width: 75%)),
+    image("figures/img/nixcon-bazel.jpg", width: 100%),
+    image("figures/img/nixcon-flyingcircus.jpg", width: 100%),
+  ),
+  caption: [Konference NixCon 2026. Zdroj: vlastní fotografie.],
+) <obr-nixcon>

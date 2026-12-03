@@ -136,31 +136,28 @@ Pro úplnost je třeba zmínit i nevýhody. Jazyk Nix a celý model vyžadují n
 
 = Použité technologie
 
-Kapitola shrnuje programy, služby a zařízení, které byly využity při tvorbě práce, a u každého z nich uvádí, k čemu byl skutečně používán. Základu celé infrastruktury, tedy Nixu a NixOS, je věnován závěr předchozí kapitoly, a proto zde není znovu rozebírán. Podrobný popis nasazených služeb a důvody jejich výběru jsou součástí kapitol o realizaci.
+Kapitola shrnuje programy, služby a zařízení, které byly využity při tvorbě práce. Základu celé infrastruktury, tedy Nixu a NixOS, je věnován závěr předchozí kapitoly. Podrobný popis nasazených služeb a důvody jejich výběru jsou součástí #highlight("doplnit.")
 
 == Software
 
 === Neovim a LazyVim
 
-Konfigurace všech strojů i text této práce byly psány v editoru Neovim, který běží v terminálu a ovládá se převážně klávesnicí. Samotný Neovim obsahuje jen základní funkce, proto je nad ním použita sada LazyVim. Ta přidává předpřipravené nastavení, mimo jiné doplňování kódu, vyhledávání v souborech a zobrazení změn oproti poslední verzi v Gitu.
+Konfigurace všech strojů i text této práce byly psány v editoru Neovim, terminálovém nástroji ovládaném převážně klávesnicí. Samotný Neovim obsahuje základní funkce, proto je nad ním použita vrstva LazyVim přidávající doplňování kódu, vyhledávání v souborech a zobrazení změn oproti poslední verzi.
 
-Editor je stejně jako zbytek systému popsán v Nixu. Rozšíření si nestahuje sám z internetu, ale dostává je hotová z repozitáře nixpkgs, takže je jejich verze na všech počítačích, kde je editor používán, shodná. Pro jazyk Nix je k němu připojen jazykový server nixd, který při psaní upozorňuje na chyby. Editor s otevřeným repozitářem projektu zachycuje @obr-neovim[obrázek]. Vlevo je strom souborů, vpravo konfigurace binární cache Harmonia.
+Editor je stejně jako zbytek systému deklarován v Nixu. Rozšíření si nestahuje sám z internetu, ale dostává je hotová z repozitáře nixpkgs, takže je jejich verze na všech počítačích, kde je editor používán, shodná. Editor zachycuje @obr-neovim[obrázek].
 
 #figure(
   image("figures/img/neovim.png", width: 100%),
-  placement: auto,
   caption: [Editor Neovim s otevřeným repozitářem projektu. Zdroj: vlastní snímek obrazovky.],
 ) <obr-neovim>
 
 === Git a Gitea
 
-Veškerá konfigurace, skripty i text této práce jsou uloženy v jednom repozitáři systému pro správu verzí Git. Každá změna je tak dohledatelná a lze ji vrátit. U deklarativní konfigurace to znamená návrat k celé předchozí podobě infrastruktury, nejen k jednomu souboru.
+Veškerá konfigurace, skripty, text této práce jsou uloženy v jednom repozitáři systému pro správu verzí Git. Výjimku tvoří zažifrované klíče, které se importují z jiného repozitáře. Každá změna je tak dohledatelná a lze ji vrátit. U deklarativní konfigurace to znamená návrat k celé předchozí podobě infrastruktury.
 
-Konfigurace se však neobejde bez hesel, klíčů a přístupových tokenů. Ty jsou uloženy v samostatném soukromém repozitáři a šifrovány nástrojem sops-nix, takže se v Gitu nachází pouze jejich zašifrovaná podoba. Každý stroj má v tomto repozitáři vlastní seznam tajemství, která potřebuje, a dešifrována jsou až na něm samotném jeho vlastním klíčem.
+Veřejný repozitář je uložen na GitHubu pouze jako zrcadlo pro čtění (angl. _read only mirror_). Produkční je na vlastní instanci Gitea, která běží na domácím serveru (NAS). Její součástí je systém Gitea Actions pro automatické spouštění úloh. Úlohy se spouštějí přímo na NAS.
 
-Repozitář není uložen na GitHubu, ale na vlastní instanci Gitea, která běží na domácím serveru. Její součástí je systém Gitea Actions pro automatické spouštění úloh. Úlohy se spouštějí přímo na domácím serveru.
-
-Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-sestaveni[obrázek] vlevo). Ta nejprve ověří, že je nahraná změna (angl. _commit_) platně podepsána, potom sestaví konfigurace všech strojů a spustí testy. Pokud vše projde, posune změnu do větve `deploy`, odkud si ji stroje samy stáhnou. Výsledek běhu se zapíše do Grafany a při chybě je na Telegram odeslána zpráva. Odkaz na detail sestavení je na snímku rozmazán, protože obsahuje přístupový token.
+Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-sestaveni[obrázek] vlevo). Ta ověří, že je nahraná změna (angl. _commit_) platně podepsána, potom sestaví konfigurace a spustí testy. V případě, že všechny testy uspějí, posune změnu do větve `deploy`, odkud si ji stroje samy nasadí. Výsledek běhu se zapíše do Grafany a při chybě je na Telegram odeslána zpráva.
 
 #figure(
   grid(
@@ -170,49 +167,47 @@ Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-s
     image("figures/img/gitea-deploy.png", height: 10.5cm),
     image("figures/img/nixbuild-build.png", height: 10.5cm),
   ),
-  placement: auto,
   caption: [Průběh sestavení v Gitea Actions a na nixbuild.net. Zdroj: vlastní snímky obrazovky.],
 ) <obr-sestaveni>
 
 === nixbuild.net
 
-Domácí server má úsporný procesor Intel N100 a na sestavování konfigurací všech strojů mu nestačí výkon ani operační paměť. Při delších sestaveních se několikrát zahltil natolik, že přestal reagovat. Sestavování je proto přesunuto na nixbuild.net, placenou službu, která sestavuje balíčky Nix na svých serverech.
+NAS má úsporný CPU a na sestavování konfigurací všech klientů mu nestačí výkon ani RAM. Při delších sestaveních se přetěžuje natolik, že přestane reagovat. Sestavování je proto přesunuto na nixbuild.net, placenou službu, která sestavuje balíčky Nix na svých serverech.
 
-Nix s takovým použitím počítá. V konfiguraci serveru stačí službu uvést jako vzdálený stroj pro sestavování (angl. _remote builder_), ke kterému se připojuje přes SSH. Domácí server pak úlohy jen předává a hotové výsledky stahuje zpět. Služba podporuje i virtualizaci KVM, takže na ní běží i testy, které spouštějí celé systémy ve virtuálních strojích. Každé sestavení má na webu služby vlastní stránku se spotřebou prostředků (@obr-sestaveni[obrázek] vpravo). Zachycené sestavení trvalo se čtyřmi přidělenými procesory 33~sekund.
+Nix s takovým použitím počítá. V konfiguraci stačí službu uvést jako vzdálený stroj pro sestavování (angl. _remote builder_), ke kterému se připojuje přes SSH. Služba podporuje i virtualizaci KVM, běží na ní testy, které spouštějí celé systémy ve virtuálních strojích. Každé sestavení má vlastní stránku se spotřebou prostředků (@obr-sestaveni[obrázek] vpravo).
 
-Hotové výsledky sestavení pak domácí server nabízí ostatním strojům přes vlastní binární cache Harmonia, jejíž konfigurace je otevřena na @obr-neovim[obrázku]. Stroje si tak novou verzi systému pouze stáhnou z domácího serveru a nemusejí ji sestavovat znovu.
+=== Harmonia
+
+Hotové výsledky sestavení NAS zprostředkovává ostatním klientům přes vlastní binární cache Harmonia, jejíž konfigurace je otevřena na @obr-neovim[obrázku]. Klienti si tak novou verzi systému pouze stáhnou z NAS a nemusejí ji sestavovat znovu.
 
 === comin
 
-Nové verze systému nejsou na jednotlivé stroje nasazovány ručně. Každý z hlavních strojů má službu comin, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi, sestaví ji a přepne systém na novou generaci. Po dokončení pošle do chatu na Telegramu krátkou zprávu s názvem stroje a popisem změny (@obr-telegram[obrázek]), takže je informace o každém nasazení k dispozici i bez přístupu k počítači. Pro ruční nasazení, například ve chvíli, kdy domácí server s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH přímo z notebooku.
+Nové verze systému nejsou na jednotlivé klienty nasazovány ručně. Každý má spuštěnou službu comin, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi s kryptograficky podepsanými změnami, sestaví a přepne systém na novou generaci. Po dokončení pošle Telegram krátkou zprávu s popisem změny (@obr-telegram[obrázek]). Pro ruční nasazení, například ve chvíli, kdy NAS s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH napřímo.
 
 #figure(
   image("figures/img/telegram-comin.png", width: 60%),
-  placement: auto,
-  caption: [Oznámení o úspěšném nasazení téže verze na domácí server a notebook. Zdroj: vlastní snímek obrazovky.],
+  caption: [Oznámení o úspěšném nasazení verze na NAS a notebook. Zdroj: vlastní snímek obrazovky.],
 ) <obr-telegram>
 
 === Grafana a Beszel
 
-Pro dohled nad infrastrukturou jsou využívány dva nástroje. Prvním je Grafana na domácím serveru. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]). U každé adresy ukazuje, zda odpovídá, jaký vrací stavový kód, jak rychle odpověděla a za kolik dní vyprší její certifikát.
+Pro monitoring nad infrastrukturou jsou využívány dva nástroje. Prvním je Grafana na NAS. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]).
 
 #figure(
   image("figures/img/grafana-endpoints.png", width: 85%),
-  placement: auto,
   caption: [Přehled dostupnosti služeb v Grafaně. Zdroj: vlastní snímek obrazovky.],
 ) <obr-grafana>
 
-Druhým nástrojem je Beszel, jednoduchý monitoring složený z centrální aplikace a malého agenta na každém stroji. Na rozdíl od Grafany v něm není nutné sestavovat žádné přehledy a na jedné stránce je zobrazeno vytížení procesoru, paměti a disku, teplota i počet běžících služeb všech strojů (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru, takže funguje i ve chvíli, kdy domácí server neodpovídá.
+Dalším nástrojem je Beszel, jednoduchý monitoring složený z centrální aplikace a agenta na každém stroji. (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru (edge), takže funguje i ve chvíli, kdy NAS neodpovídá.
 
 #figure(
   image("figures/img/beszel.png", width: 85%),
-  placement: auto,
-  caption: [Přehled stavu strojů v aplikaci Beszel. Zdroj: vlastní snímek obrazovky.],
+  caption: [Přehled stavu v Beszel. Zdroj: vlastní snímek obrazovky.],
 ) <obr-beszel>
 
-=== nixdiag
+=== Vlastní utilita nixdiag
 
-Aby měla infrastruktura vždy aktuální dokumentaci, byl v jazyce Rust vytvořen vlastní nástroj nixdiag, který je volně dostupný na GitHubu#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech strojů z repozitáře a vygeneruje z nich webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace, není nutné ji udržovat ručně a odpovídá vždy aktuální verzi repozitáře.
+Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj nixdiag, který je volně dostupný na portálu GitHub#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech hostů z repozitáře a vygeneruje webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace,  odpovídá vždy aktuální verzi repozitáře.
 
 #figure(
   [
@@ -225,38 +220,37 @@ Aby měla infrastruktura vždy aktuální dokumentaci, byl v jazyce Rust vytvoř
       #sw("#8b949e") ostatní menší balíčky
     ]
   ],
-  placement: auto,
-  caption: [Velikost balíčků v systému domácího serveru nas vygenerovaná nástrojem nixdiag. Zdroj: vlastní zpracování.],
+  caption: [Velikost balíčků v systému NAS vygenerovaná nástrojem nixdiag. Zdroj: vlastní zpracování.],
 ) <obr-nixdiag>
 
 === Typst
 
-Tato dokumentace je sázena v systému Typst. Text se píše do obyčejného textového souboru s jednoduchými značkami a překládá se do PDF. Dokumentace tak leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví jedním příkazem. Schémata v práci jsou zapsána přímo v Typstu jako kód.
+Tato dokumentace je psána v systému Typst. Dokumentace tak leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví automaticky při její změně.
 
 == Inference
 
-Inferencí se rozumí spouštění již natrénovaného jazykového modelu. V této práci byly jazykové modely využívány primárně k ladění (angl. _debugging_).
+Inferencí se rozumí spouštění již natrénovaného jazykového modelu (LLM). V této práci byly jazykové modely využívány primárně k ladění (angl. _debugging_).
 
 === Anthropic
 
-Využívány byly modely Claude od společnosti Anthropic. Inference probíhá na jejích serverech, nikoli na vlastní infrastruktuře, což je vědomou výjimkou z principu, na kterém práce stojí.
+Využívány byly primárně modely Claude od společnosti Anthropic. Inference probíhá na serverech společnosti, nikoli na vlastní infrastruktuře, protože provozování na vlastním hardwaru je extrémně finančně náročné, což je vědomou výjimkou z principu, na kterém práce stojí.
 
 === Claude Code
 
-Modely byly využívány přes program Claude Code, který pracuje v terminálu přímo nad repozitářem. Kromě ladění pomáhal s konfigurací, rešerší a vizualizacemi. Změny konfigurace, na kterých se podílel, procházejí stejnými testy jako všechny ostatní.
+Modely byly využívány přes program Claude Code. Kromě ladění pomáhal s konfigurací, rešerší a vizualizacemi. Změny konfigurace, na kterých se podílel, procházejí stejnými testy jako všechny ostatní.
 
-== Zařízení
+== Fyzická zařízení
 
-=== Počítače
+=== Klienti
 
-Infrastruktura se skládá z těchto strojů:
+Infrastruktura se sestáva z uvedeného hardwaru:
 
-- *nas*: domácí server s procesorem Intel N100 bez monitoru. Běží na něm mimo jiné Gitea, Grafana a Home Assistant.
-- *edge*: virtuální server pronajatý u společnosti Hetzner s veřejnou IP adresou, přes který jsou vybrané služby dostupné z internetu. Běží na něm i centrální část Beszelu.
-- *nixbook*: notebook ASUS Zenbook s procesorem AMD, klientská stanice s grafickým prostředím.
-- *mac*: MacBook se systémem macOS, jehož nastavení je spravováno nástrojem nix-darwin.
+- *NAS*: domácí server s CPU Intel N100
+- *EDGE*: VPS pronajatý u společnosti Hetzner s veřejnou IP adresou (region Frankfurt)
+- *NIXBOOK*: notebook ASUS Zenbook 14 jako klientská stanice s GUI (primární)
+- *MAC*: MacBook Pro se systémem macOS; spravován nástrojem nix-darwin (sekundární)
 
-Oba notebooky zachycuje @obr-pocitace[obrázek], vlevo MacBook, vpravo nixbook s otevřeným terminálem.
+Oba notebooky zachycuje @obr-pocitace[fotografie].
 
 #figure(
   grid(
@@ -265,24 +259,24 @@ Oba notebooky zachycuje @obr-pocitace[obrázek], vlevo MacBook, vpravo nixbook s
     image("figures/img/pracoviste.jpg", height: 6cm),
     image("figures/img/nixbook.jpg", height: 6cm),
   ),
-  caption: [Notebooky mac a nixbook. Zdroj: vlastní fotografie.],
+  caption: [Notebooky mac (vlevo) a nixbook (vpravo). Anténa HA ZBT-2 (vlevo) a server NAS (vpravo) na polici. Zdroj: vlastní fotografie.],
 ) <obr-pocitace>
 
 === Mobilní telefon
 
-Všechny fotografie v této práci byly pořízeny mobilním telefonem HONOR. Do práce byly převzaty z vlastní fotogalerie Immich, která běží na domácím serveru a nahrazuje komerční cloudové fotogalerie. Telefon slouží i k prohlížení dokumentace infrastruktury, ze které pochází @obr-nixdiag[obrázek].
+Všechny fotografie v této práci byly pořízeny mobilním telefonem HONOR Magic V3. Do práce byly převzaty z vlastní fotogalerie Immich, která běží na NAS. Pomocí termux s mosh #highlight("doplnit pozdeji jak je mosh integrovan") lze přistupovat ke vzdálenému terminálu všech zařízení, také interagovat se službami díly přístupu přes VPN.
 
 === Home Assistant Connect ZBT-2
 
-K domácímu serveru je přes USB připojen adaptér Home Assistant Connect ZBT-2 s rádiem pro bezdrátové sítě Zigbee nebo Thread. Využíván je pro síť Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), který propojuje zařízení v síti Thread s domácí sítí, a Home Assistant přes něj může ovládat zařízení se standardem Matter.
+K NAS je připojen adaptér Home Assistant (HA) Connect ZBT-2 s rádiem pro bezdrátové sítě Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), propojující zařízení v síti Thread s domácí sítí, a HA přes něj ovládá zařízení se standardem Matter.
 
-=== 3D tiskárna Bambu Lab P1P
+=== Bambu Lab P1P
 
-Na 3D tiskárně Bambu Lab P1P, která tiskne z plastové struny, byly vytištěny díly pro domácí server.
+Na 3D tiskárně Bambu Lab P1P, byly vytištěny díly konstrukce pro upevnění základní desky NAS.
 
 #heading(numbering: none)[Závěr]
 
-Popište význam projektu, zdůvodněte problémy při řešení daného tématu a~odchylky od zadání, popište využití maturitní práce a plány do budoucna.
+#highlight("idk doplnit")
 
 
 #heading(numbering: none)[Seznam použité literatury a zdrojů informací]

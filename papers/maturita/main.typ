@@ -134,6 +134,169 @@ K Nixu jsem se ale nedostal systematickým srovnáním všech výše popsaných 
 
 Pro úplnost je třeba zmínit i nevýhody. Jazyk Nix a celý model vyžadují nemalé úsilí, než jim člověk porozumí. Rozhraní flakes je, jak bylo zmíněno, stále experimentální @nixflake. A konečně, neměnné jsou podle autorů NixOS statické části systému @dolstra2010. Data, která systém vytváří za běhu (například databáze nebo soubory uživatelů), generace nepokrývají a vyžadují vlastní řešení. Jak tyto principy využívám při stavbě vlastní infrastruktury, včetně síťového propojení jednotlivých strojů a zálohování dat, popisuji v následujících kapitolách.
 
+= Použité technologie
+
+Kapitola shrnuje programy, služby a zařízení, které byly využity při tvorbě práce, a u každého z nich uvádí, k čemu byl skutečně používán. Základu celé infrastruktury, tedy Nixu a NixOS, je věnován závěr předchozí kapitoly, a proto zde není znovu rozebírán. Podrobný popis nasazených služeb a důvody jejich výběru jsou součástí kapitol o realizaci.
+
+== Software
+
+=== Neovim a LazyVim
+
+Konfigurace všech strojů i text této práce byly psány v editoru Neovim, který běží v terminálu a ovládá se převážně klávesnicí. Samotný Neovim obsahuje jen základní funkce, proto je nad ním použita sada LazyVim. Ta přidává předpřipravené nastavení, mimo jiné doplňování kódu, vyhledávání v souborech a zobrazení změn oproti poslední verzi v Gitu.
+
+Editor je stejně jako zbytek systému popsán v Nixu. Rozšíření si nestahuje sám z internetu, ale dostává je hotová z repozitáře nixpkgs, takže je jejich verze na všech počítačích, kde je editor používán, shodná. Pro jazyk Nix je k němu připojen jazykový server nixd, který při psaní upozorňuje na chyby. Editor s otevřeným repozitářem projektu zachycuje @obr-neovim[obrázek]. Vlevo je strom souborů, vpravo konfigurace binární cache Harmonia.
+
+#figure(
+  image("figures/img/neovim.png", width: 100%),
+  placement: auto,
+  caption: [Editor Neovim s otevřeným repozitářem projektu. Zdroj: vlastní snímek obrazovky.],
+) <obr-neovim>
+
+=== Git a Gitea
+
+Veškerá konfigurace, skripty i text této práce jsou uloženy v jednom repozitáři systému pro správu verzí Git. Každá změna je tak dohledatelná a lze ji vrátit. U deklarativní konfigurace to znamená návrat k celé předchozí podobě infrastruktury, nejen k jednomu souboru.
+
+Konfigurace se však neobejde bez hesel, klíčů a přístupových tokenů. Ty jsou uloženy v samostatném soukromém repozitáři a šifrovány nástrojem sops-nix, takže se v Gitu nachází pouze jejich zašifrovaná podoba. Každý stroj má v tomto repozitáři vlastní seznam tajemství, která potřebuje, a dešifrována jsou až na něm samotném jeho vlastním klíčem.
+
+Repozitář není uložen na GitHubu, ale na vlastní instanci Gitea, která běží na domácím serveru. Její součástí je systém Gitea Actions pro automatické spouštění úloh. Úlohy se spouštějí přímo na domácím serveru.
+
+Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-sestaveni[obrázek] vlevo). Ta nejprve ověří, že je nahraná změna (angl. _commit_) platně podepsána, potom sestaví konfigurace všech strojů a spustí testy. Pokud vše projde, posune změnu do větve `deploy`, odkud si ji stroje samy stáhnou. Výsledek běhu se zapíše do Grafany a při chybě je na Telegram odeslána zpráva. Odkaz na detail sestavení je na snímku rozmazán, protože obsahuje přístupový token.
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 0.5cm,
+    align: bottom,
+    image("figures/img/gitea-deploy.png", height: 10.5cm),
+    image("figures/img/nixbuild-build.png", height: 10.5cm),
+  ),
+  placement: auto,
+  caption: [Průběh sestavení v Gitea Actions a na nixbuild.net. Zdroj: vlastní snímky obrazovky.],
+) <obr-sestaveni>
+
+=== nixbuild.net
+
+Domácí server má úsporný procesor Intel N100 a na sestavování konfigurací všech strojů mu nestačí výkon ani operační paměť. Při delších sestaveních se několikrát zahltil natolik, že přestal reagovat. Sestavování je proto přesunuto na nixbuild.net, placenou službu, která sestavuje balíčky Nix na svých serverech.
+
+Nix s takovým použitím počítá. V konfiguraci serveru stačí službu uvést jako vzdálený stroj pro sestavování (angl. _remote builder_), ke kterému se připojuje přes SSH. Domácí server pak úlohy jen předává a hotové výsledky stahuje zpět. Služba podporuje i virtualizaci KVM, takže na ní běží i testy, které spouštějí celé systémy ve virtuálních strojích. Každé sestavení má na webu služby vlastní stránku se spotřebou prostředků (@obr-sestaveni[obrázek] vpravo). Zachycené sestavení trvalo se čtyřmi přidělenými procesory 33~sekund.
+
+Hotové výsledky sestavení pak domácí server nabízí ostatním strojům přes vlastní binární cache Harmonia, jejíž konfigurace je otevřena na @obr-neovim[obrázku]. Stroje si tak novou verzi systému pouze stáhnou z domácího serveru a nemusejí ji sestavovat znovu.
+
+=== comin
+
+Nové verze systému nejsou na jednotlivé stroje nasazovány ručně. Každý z hlavních strojů má službu comin, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi, sestaví ji a přepne systém na novou generaci. Po dokončení pošle do chatu na Telegramu krátkou zprávu s názvem stroje a popisem změny (@obr-telegram[obrázek]), takže je informace o každém nasazení k dispozici i bez přístupu k počítači. Pro ruční nasazení, například ve chvíli, kdy domácí server s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH přímo z notebooku.
+
+#figure(
+  image("figures/img/telegram-comin.png", width: 60%),
+  placement: auto,
+  caption: [Oznámení o úspěšném nasazení téže verze na domácí server a notebook. Zdroj: vlastní snímek obrazovky.],
+) <obr-telegram>
+
+=== Grafana a Beszel
+
+Pro dohled nad infrastrukturou jsou využívány dva nástroje. Prvním je Grafana na domácím serveru. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]). U každé adresy ukazuje, zda odpovídá, jaký vrací stavový kód, jak rychle odpověděla a za kolik dní vyprší její certifikát.
+
+#figure(
+  image("figures/img/grafana-endpoints.png", width: 85%),
+  placement: auto,
+  caption: [Přehled dostupnosti služeb v Grafaně. Zdroj: vlastní snímek obrazovky.],
+) <obr-grafana>
+
+Druhým nástrojem je Beszel, jednoduchý monitoring složený z centrální aplikace a malého agenta na každém stroji. Na rozdíl od Grafany v něm není nutné sestavovat žádné přehledy a na jedné stránce je zobrazeno vytížení procesoru, paměti a disku, teplota i počet běžících služeb všech strojů (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru, takže funguje i ve chvíli, kdy domácí server neodpovídá.
+
+#figure(
+  image("figures/img/beszel.png", width: 85%),
+  placement: auto,
+  caption: [Přehled stavu strojů v aplikaci Beszel. Zdroj: vlastní snímek obrazovky.],
+) <obr-beszel>
+
+=== Home Assistant
+
+Chytrá domácnost je ovládána přes Home Assistant, který běží na domácím serveru jako běžná služba NixOS, nikoli v kontejneru. Kromě automatizací v něm byl připraven ovládací panel s půdorysem pokoje, na kterém je vidět stav světel, dveří a okna (@obr-ha[obrázek]).
+
+#figure(
+  image("figures/img/home-assistant.png", width: 60%),
+  placement: auto,
+  caption: [Ovládací panel Home Assistantu s půdorysem pokoje. Zdroj: vlastní snímek obrazovky.],
+) <obr-ha>
+
+=== nixdiag
+
+Aby měla infrastruktura vždy aktuální dokumentaci, byl v jazyce Rust vytvořen vlastní nástroj nixdiag, který je volně dostupný na GitHubu#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech strojů z repozitáře a vygeneruje z nich webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace, není nutné ji udržovat ručně a odpovídá vždy aktuální verzi repozitáře.
+
+#figure(
+  [
+    #image("figures/img/nixdiag-nas.svg", width: 85%)
+    #let sw(c) = box(width: 0.8em, height: 0.8em, fill: rgb(c), baseline: 0.1em)
+    #text(size: 0.85em)[
+      #sw("#7fa7e8") společné všem strojům #h(0.8em)
+      #sw("#d9995a") sdílené některými #h(0.8em)
+      #sw("#2ecc71") jedinečné pro tento stroj #h(0.8em)
+      #sw("#8b949e") ostatní menší balíčky
+    ]
+  ],
+  placement: auto,
+  caption: [Velikost balíčků v systému domácího serveru nas vygenerovaná nástrojem nixdiag. Zdroj: vlastní zpracování.],
+) <obr-nixdiag>
+
+=== Typst
+
+Tato dokumentace je sázena v systému Typst. Text se píše do obyčejného textového souboru s jednoduchými značkami a překládá se do PDF. Dokumentace tak leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví jedním příkazem. Schémata v práci jsou zapsána přímo v Typstu jako kód.
+
+=== Claude Code
+
+Při psaní konfigurace, hledání chyb, dohledávání zdrojů a úpravách textu této práce byl využíván asistent s umělou inteligencí Claude Code od společnosti Anthropic, který pracuje v terminálu přímo nad repozitářem. Změny konfigurace, na kterých se podílel, procházejí stejným sestavením a testy jako všechny ostatní.
+
+== Zařízení
+
+=== Počítače
+
+Infrastruktura se skládá z těchto strojů:
+
+- *nas*: domácí server s procesorem Intel N100 bez monitoru. Běží na něm mimo jiné Gitea, Grafana a Home Assistant.
+- *edge*: virtuální server pronajatý u společnosti Hetzner s veřejnou IP adresou, přes který jsou vybrané služby dostupné z internetu. Běží na něm i centrální část Beszelu.
+- *nixbook*: notebook ASUS Zenbook s procesorem AMD, klientská stanice s grafickým prostředím.
+- *mac*: MacBook se systémem macOS, jehož nastavení je spravováno nástrojem nix-darwin.
+
+Oba notebooky zachycuje @obr-pocitace[obrázek], vlevo MacBook, vpravo nixbook s otevřeným terminálem.
+
+#figure(
+  grid(
+    columns: 2,
+    gutter: 0.4cm,
+    image("figures/img/pracoviste.jpg", height: 6cm),
+    image("figures/img/nixbook.jpg", height: 6cm),
+  ),
+  caption: [Notebooky mac a nixbook. Zdroj: vlastní fotografie.],
+) <obr-pocitace>
+
+=== Mobilní telefon
+
+Všechny fotografie v této práci byly pořízeny mobilním telefonem HONOR. Do práce byly převzaty z vlastní fotogalerie Immich, která běží na domácím serveru a nahrazuje komerční cloudové fotogalerie. Telefon slouží i k prohlížení dokumentace infrastruktury, ze které pochází @obr-nixdiag[obrázek].
+
+=== Home Assistant Connect ZBT-2
+
+K domácímu serveru je přes USB připojen adaptér Home Assistant Connect ZBT-2 s rádiem pro bezdrátové sítě Zigbee nebo Thread. Využíván je pro síť Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), který propojuje zařízení v síti Thread s domácí sítí, a Home Assistant přes něj může ovládat zařízení se standardem Matter.
+
+=== 3D tiskárna Bambu Lab P1P
+
+Na 3D tiskárně Bambu Lab P1P, která tiskne z plastové struny, byly vytištěny díly pro domácí server.
+
+== Konference NixCon
+
+V září 2026 byla navštívena konference NixCon v Krakově, setkání uživatelů a vývojářů Nixu. Levý snímek na @obr-nixcon[obrázku] zachycuje sál během prezentace služby nixbuild.net, která je v této práci využívána pro vzdálené sestavování. Prostřední a pravý snímek pocházejí z přednášek, které ukazovaly, jak Nix používají firmy v praxi: jak ho kombinují s nástrojem Bazel, kterému se věnuje analýza, a jak poskytovatel hostingu Flying Circus staví fyzickou síť pro své servery.
+
+#figure(
+  grid(
+    columns: 3,
+    gutter: 0.3cm,
+    image("figures/img/nixcon-sal.jpg", width: 100%),
+    image("figures/img/nixcon-bazel.jpg", width: 100%),
+    image("figures/img/nixcon-flyingcircus.jpg", width: 100%),
+  ),
+  caption: [Konference NixCon 2026. Zdroj: vlastní fotografie.],
+) <obr-nixcon>
+
 #heading(numbering: none)[Závěr]
 
 Popište význam projektu, zdůvodněte problémy při řešení daného tématu a~odchylky od zadání, popište využití maturitní práce a plány do budoucna.
@@ -152,13 +315,18 @@ Popište význam projektu, zdůvodněte problémy při řešení daného tématu
   AI:  [Artificial Intelligence – umělá inteligence],
   NPU: [Neural Processing Unit – neuronová procesorová jednotka, procesor specializovaný na výpočty neuronových sítí],
   TPU: [Tensor Processing Unit – tenzorová procesorová jednotka, specializovaný čip společnosti Google pro urychlení výpočtů AI],
-  APT: [Advanced package tool - pokročilý balíčkový nástroj, užívaný distribucí Ubuntu],
-  OS:  [Operační Systém],
-  RAM: [Random Access Memory - operační paměť],
-  CPU: [Central Processing Unit - procesor],
-  OCI: [Open Container Initiative - otevřená kontejnerová iniciativa, soubor standardů pro kontejnerizaci systémů a aplikací],
-  GB: [Gigabyte - jednotka dat: $1 "GB" = 10^9 "B"$ ],
-  TB: [Terabyte - jednotka dat: $1 "TB" = 10^12 "B"$]
+  APT: [Advanced Package Tool – pokročilý balíčkový nástroj, užívaný distribucí Ubuntu],
+  OS:  [Operační systém],
+  RAM: [Random Access Memory – operační paměť],
+  CPU: [Central Processing Unit – procesor],
+  OCI: [Open Container Initiative – otevřená kontejnerová iniciativa, soubor standardů pro kontejnerizaci systémů a aplikací],
+  GB: [Gigabyte – jednotka dat: $1 "GB" = 10^9 "B"$ ],
+  TB: [Terabyte – jednotka dat: $1 "TB" = 10^12 "B"$],
+  PDF: [Portable Document Format – přenositelný formát dokumentů],
+  SSH: [Secure Shell – protokol pro zabezpečené vzdálené připojení],
+  USB: [Universal Serial Bus – univerzální sériová sběrnice],
+  KVM: [Kernel-based Virtual Machine – virtualizace zabudovaná v jádře Linux],
+  IP:  [Internet Protocol – internetový protokol]
 )
 #[
   #set par(justify: false, first-line-indent: 0pt)

@@ -26,7 +26,7 @@ Infrastrukturou se rozumí soubor více než jednoho zařízení, která společ
 
 V současné době je zcela běžné, že uživatel vlastní více než jedno elektronické zařízení zároveň. Z pohledu konzumenta takových prostředků, jakými mohou být mobilní telefon, nositelná elektronika a laptop, je běžnou praxí tendence přetrvávat u jednoho poskytovatele služeb či hardwaru, a to i po mnoho let či desetiletí. Pro uživatele je to nejsnazší cesta. Kompletní řešení nabízené technologickými firmami šetří uživatelův čas. Pro něj tak nevzniká povinnost učit se hlubší koncepty počítačových sítí, kybernetické bezpečnosti ani programovacích jazyků a porozumět jim. Pro firmy se jednotné nabízené řešení stává dobře marketingově propagovatelným (viz Apple Inc.). Za dobu prosazování konceptu centralizace si uživatelé od velkých korporací vybudovali očekávání luxusu v této kategorii. Uživatel se tak stává závislý na dodavateli služeb. Tento způsob čerpání výhod však má i svá úskalí.
 
-Uzavřením do jednoho ekosystému se uživatel vystavuje nebezpečí nekontrolovaného nárůstu výdajů. Společnosti využívají centralizace k vytv4oření psychické iluze a emocionální vazby k produktu či ekosystému. V praxi se tak lze často setkat s tolerancí uživatele k nadsazeným cenám poskytovaných služeb a fenoménu „Nebudeš nic vlastnit. A budeš šťastný.“, tedy předpovědi Světového ekonomického fóra z roku 2016 @wef2016, jejíž důsledky pro vlastnictví kriticky rozebírají Stewart, Charles a Page @stewart2023. Rozpor mezi skutečným vlastnictvím a pouhým přístupem ke službě je přitom měřitelný. V reprezentativním experimentu s 1~299 účastníky se více než 83~% z nich po kliknutí na tlačítko „Buy Now“ považovalo za vlastníky zakoupeného digitálního obsahu, přestože jim licenční podmínky přiznávaly pouze omezené právo jej užívat @perzanowski2017.
+Uzavřením do jednoho ekosystému se uživatel vystavuje nebezpečí nekontrolovaného nárůstu výdajů. Společnosti využívají centralizace k vytvoření psychické iluze a emocionální vazby k produktu či ekosystému. V praxi se tak lze často setkat s tolerancí uživatele k nadsazeným cenám poskytovaných služeb a fenoménu „Nebudeš nic vlastnit. A budeš šťastný.“, tedy předpovědi Světového ekonomického fóra z roku 2016 @wef2016, jejíž důsledky pro vlastnictví kriticky rozebírají Stewart, Charles a Page @stewart2023. Rozpor mezi skutečným vlastnictvím a pouhým přístupem ke službě je přitom měřitelný. V reprezentativním experimentu s 1~299 účastníky se více než 83~% z nich po kliknutí na tlačítko „Buy Now“ považovalo za vlastníky zakoupeného digitálního obsahu, přestože jim licenční podmínky přiznávaly pouze omezené právo jej užívat @perzanowski2017.
 
 Do jisté míry je zmíněným fenoménem zasažen každý uživatel. V západní společnosti lze za poslední dekádu pozorovat normalizaci trendu primárně u mladé generace, což si lze vysvětlit tím, že mladí lidé nemají možnost vlastnictví prožít. To je primárním důvodem, proč se tato práce zaobírá hlubšími koncepty self-hosted služeb, decentralizací a technologické nezávislosti.
 
@@ -153,9 +153,9 @@ Editor je stejně jako zbytek systému deklarován v Nixu. Rozšíření si nest
 
 === Git a Gitea
 
-Veškerá konfigurace, skripty, text této práce jsou uloženy v jednom repozitáři systému pro správu verzí Git. Výjimku tvoří zažifrované klíče, které se importují z jiného repozitáře. Každá změna je tak dohledatelná a lze ji vrátit. U deklarativní konfigurace to znamená návrat k celé předchozí podobě infrastruktury.
+Veškerá konfigurace, skripty a text této práce jsou uloženy v jednom repozitáři systému pro správu verzí Git. Výjimku tvoří zašifrované klíče, které se importují z jiného repozitáře. Každá změna je tak dohledatelná a lze ji vrátit. U deklarativní konfigurace to znamená návrat k celé předchozí podobě infrastruktury.
 
-Veřejný repozitář je uložen na GitHubu pouze jako zrcadlo pro čtění (angl. _read only mirror_). Produkční je na vlastní instanci Gitea, která běží na domácím serveru (NAS). Její součástí je systém Gitea Actions pro automatické spouštění úloh. Úlohy se spouštějí přímo na NAS.
+Veřejný repozitář je uložen na GitHubu pouze jako zrcadlo pro čtení (angl. _read-only mirror_). Produkční repozitář je na vlastní instanci Gitea, která běží na domácím serveru (NAS). Její součástí je systém Gitea Actions pro automatické spouštění úloh. Úlohy se spouštějí přímo na NAS.
 
 Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-sestaveni[obrázek] vlevo). Ta ověří, že je nahraná změna (angl. _commit_) platně podepsána, potom sestaví konfigurace a spustí testy. V případě, že všechny testy uspějí, posune změnu do větve `deploy`, odkud si ji stroje samy nasadí. Výsledek běhu se zapíše do Grafany a při chybě je na Telegram odeslána zpráva.
 
@@ -174,7 +174,7 @@ Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-s
 
 NAS má úsporný CPU a na sestavování konfigurací všech klientů mu nestačí výkon ani RAM. Při delších sestaveních se přetěžuje natolik, že přestane reagovat. Sestavování je proto přesunuto na nixbuild.net, placenou službu, která sestavuje balíčky Nix na svých serverech.
 
-Nix s takovým použitím počítá. V konfiguraci stačí službu uvést jako vzdálený stroj pro sestavování (angl. _remote builder_), ke kterému se připojuje přes SSH. Služba podporuje i virtualizaci KVM, běží na ní testy, které spouštějí celé systémy ve virtuálních strojích. Každé sestavení má vlastní stránku se spotřebou prostředků (@obr-sestaveni[obrázek] vpravo).
+Nix s takovým použitím počítá. V konfiguraci stačí službu uvést jako vzdálený stroj pro sestavování (angl. _remote builder_), ke kterému se připojuje přes SSH. Služba podporuje i virtualizaci KVM, takže na ní běží i testy, které spouštějí celé systémy ve virtuálních strojích. Každé sestavení má vlastní stránku se spotřebou prostředků (@obr-sestaveni[obrázek] vpravo).
 
 === Harmonia
 
@@ -182,7 +182,7 @@ Hotové výsledky sestavení NAS zprostředkovává ostatním klientům přes vl
 
 === comin
 
-Nové verze systému nejsou na jednotlivé klienty nasazovány ručně. Každý má spuštěnou službu comin, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi s kryptograficky podepsanými změnami, sestaví a přepne systém na novou generaci. Po dokončení pošle Telegram krátkou zprávu s popisem změny (@obr-telegram[obrázek]). Pro ruční nasazení, například ve chvíli, kdy NAS s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH napřímo.
+Nové verze systému nejsou na jednotlivé klienty nasazovány ručně. Každý má spuštěnou službu comin, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi s kryptograficky podepsanými změnami, sestaví ji a přepne systém na novou generaci. Po dokončení pošle na Telegram krátkou zprávu s popisem změny (@obr-telegram[obrázek]). Pro ruční nasazení, například ve chvíli, kdy NAS s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH napřímo.
 
 #figure(
   image("figures/img/telegram-comin.png", width: 60%),
@@ -191,23 +191,23 @@ Nové verze systému nejsou na jednotlivé klienty nasazovány ručně. Každý 
 
 === Grafana a Beszel
 
-Pro monitoring nad infrastrukturou jsou využívány dva nástroje. Prvním je Grafana na NAS. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]).
+Pro monitoring infrastruktury jsou využívány dva nástroje. Prvním je Grafana na NAS. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]).
 
 #figure(
   image("figures/img/grafana-endpoints.png", width: 85%),
   caption: [Přehled dostupnosti služeb v Grafaně. Zdroj: vlastní snímek obrazovky.],
 ) <obr-grafana>
 
-Dalším nástrojem je Beszel, jednoduchý monitoring složený z centrální aplikace a agenta na každém stroji. (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru (edge), takže funguje i ve chvíli, kdy NAS neodpovídá.
+Dalším nástrojem je Beszel, jednoduchý monitoring složený z centrální aplikace a agenta na každém stroji (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru (edge), takže funguje i ve chvíli, kdy NAS neodpovídá.
 
 #figure(
   image("figures/img/beszel.png", width: 85%),
-  caption: [Přehled stavu v Beszel. Zdroj: vlastní snímek obrazovky.],
+  caption: [Přehled stavu v Beszelu. Zdroj: vlastní snímek obrazovky.],
 ) <obr-beszel>
 
 === Vlastní utilita nixdiag
 
-Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj nixdiag, který je volně dostupný na portálu GitHub#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech hostů z repozitáře a vygeneruje webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace,  odpovídá vždy aktuální verzi repozitáře.
+Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj nixdiag, který je volně dostupný na portálu GitHub#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech hostů z repozitáře a vygeneruje webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace, odpovídá vždy aktuální verzi repozitáře.
 
 #figure(
   [
@@ -225,7 +225,7 @@ Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj ni
 
 === Typst
 
-Tato dokumentace je psána v systému Typst. Dokumentace tak leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví automaticky při její změně.
+Tato dokumentace je psána v systému Typst. Dokumentace leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví automaticky při její změně.
 
 == Inference
 
@@ -233,7 +233,7 @@ Inferencí se rozumí spouštění již natrénovaného jazykového modelu (LLM)
 
 === Anthropic
 
-Využívány byly primárně modely Claude od společnosti Anthropic. Inference probíhá na serverech společnosti, nikoli na vlastní infrastruktuře, protože provozování na vlastním hardwaru je extrémně finančně náročné, což je vědomou výjimkou z principu, na kterém práce stojí.
+Využívány byly primárně modely Claude od společnosti Anthropic. Inference probíhá na serverech společnosti, nikoli na vlastní infrastruktuře, což je vědomou výjimkou z principu, na kterém práce stojí. Provozování na vlastním hardwaru je extrémně finančně náročné.
 
 === Claude Code
 
@@ -243,14 +243,14 @@ Modely byly využívány přes program Claude Code. Kromě ladění pomáhal s k
 
 === Klienti
 
-Infrastruktura se sestáva z uvedeného hardwaru:
+Infrastruktura sestává z následujícího hardwaru:
 
 - *NAS*: domácí server s CPU Intel N100
 - *EDGE*: VPS pronajatý u společnosti Hetzner s veřejnou IP adresou (region Frankfurt)
 - *NIXBOOK*: notebook ASUS Zenbook 14 jako klientská stanice s GUI (primární)
-- *MAC*: MacBook Pro se systémem macOS; spravován nástrojem nix-darwin (sekundární)
+- *MAC*: MacBook Pro se systémem macOS spravovaným nástrojem nix-darwin (sekundární)
 
-Oba notebooky zachycuje @obr-pocitace[fotografie].
+Oba notebooky zachycuje @obr-pocitace[obrázek].
 
 #figure(
   grid(
@@ -264,15 +264,15 @@ Oba notebooky zachycuje @obr-pocitace[fotografie].
 
 === Mobilní telefon
 
-Všechny fotografie v této práci byly pořízeny mobilním telefonem HONOR Magic V3. Do práce byly převzaty z vlastní fotogalerie Immich, která běží na NAS. Pomocí termux s mosh #highlight("doplnit pozdeji jak je mosh integrovan") lze přistupovat ke vzdálenému terminálu všech zařízení, také interagovat se službami díly přístupu přes VPN.
+Všechny fotografie v této práci byly pořízeny mobilním telefonem HONOR Magic V3. Do práce byly převzaty z vlastní fotogalerie Immich, která běží na NAS. Pomocí aplikace Termux a nástroje mosh #highlight("doplnit pozdeji jak je mosh integrovan") lze přistupovat ke vzdálenému terminálu všech zařízení a díky přístupu přes VPN také ke službám.
 
 === Home Assistant Connect ZBT-2
 
-K NAS je připojen adaptér Home Assistant (HA) Connect ZBT-2 s rádiem pro bezdrátové sítě Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), propojující zařízení v síti Thread s domácí sítí, a HA přes něj ovládá zařízení se standardem Matter.
+K NAS je připojen adaptér Home Assistant Connect ZBT-2 s rádiem pro bezdrátovou síť Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), propojující zařízení v síti Thread s domácí sítí, a Home Assistant (HA) přes něj ovládá zařízení se standardem Matter.
 
 === Bambu Lab P1P
 
-Na 3D tiskárně Bambu Lab P1P, byly vytištěny díly konstrukce pro upevnění základní desky NAS.
+Na 3D tiskárně Bambu Lab P1P byly vytištěny díly konstrukce pro upevnění základní desky NAS.
 
 #heading(numbering: none)[Závěr]
 
@@ -301,9 +301,14 @@ Na 3D tiskárně Bambu Lab P1P, byly vytištěny díly konstrukce pro upevnění
   TB: [Terabyte – jednotka dat: $1 "TB" = 10^12 "B"$],
   PDF: [Portable Document Format – přenositelný formát dokumentů],
   SSH: [Secure Shell – protokol pro zabezpečené vzdálené připojení],
-  USB: [Universal Serial Bus – univerzální sériová sběrnice],
   KVM: [Kernel-based Virtual Machine – virtualizace zabudovaná v jádře Linux],
-  IP:  [Internet Protocol – internetový protokol]
+  IP:  [Internet Protocol – internetový protokol],
+  LLM: [Large Language Model – velký jazykový model],
+  NAS: [Network Attached Storage – síťové úložiště],
+  VPS: [Virtual Private Server – virtuální privátní server],
+  VPN: [Virtual Private Network – virtuální privátní síť],
+  GUI: [Graphical User Interface – grafické uživatelské rozhraní],
+  HA:  [Home Assistant – platforma pro ovládání chytré domácnosti]
 )
 #[
   #set par(justify: false, first-line-indent: 0pt)

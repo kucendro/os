@@ -2,6 +2,7 @@
   nixdiag,
   nixpkgs,
   self,
+  ...
 }:
 
 system:

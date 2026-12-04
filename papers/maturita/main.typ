@@ -20,6 +20,9 @@
   [automation, data backup, infrastructure, linux, mesh network, monitoring, network connection, NixOS, remote access, remote desktop, server, ssh, virtualization]
 )
 
+
+#highlight("doplnit podekovani Mgr. Novotny, Jirka Klimes, Openent a vedouci")
+
 #heading(numbering: none)[Úvod]
 
 Infrastrukturou se rozumí soubor více než jednoho zařízení, která společně tvoří funkční celek.
@@ -45,9 +48,9 @@ Vytvoření systému, který by se dokázal dle potřeby a vytíženosti adaptov
 
 == Operační systémy
 
-=== Linux Kernel
-
 Operační systém (OS) tvoří vrstvu mezi hardwarem a aplikacemi. Úkolem OS je zajistit, aby aplikace mohly sdílet procesor (CPU), operační paměť (RAM), disk i síťové rozhraní, aniž by o sobě musely nutně vzájemně vědět. Základem systémů, kterými se tato práce zabývá, je jádro Linux (kernel). @kernelreadme.
+
+=== Linux Kernel
 
 Linux je dominantem především na serverech. Podle průzkumu běží na Linuxu 63,7~% webových stránek, u nichž je OS serveru znám @w3techslinux, a v žebříčku 500 nejvýkonnějších superpočítačů světa jej využívají všechny @top500os. Na stolních počítačích je trend opačný, Linuxu připadá jen asi 2~% provozu @statcounteros. Kernel však používá i Android @androidkernel, který je s podílem 44,6~% nejrozšířenějším operačním systémem na světě @statcounteros.
 
@@ -107,6 +110,8 @@ Zda deklarativní a hermetický přístup funguje i ve velkém, zkoumala studie,
   caption: [Role ve správě infrastruktury a nástroje, které je pokrývají. Zdroj: vlastní zpracování.],
 ) <tab-role>
 
+#highlight("pro tabulky caption nad tabulkou, ale zdroj vzdy pod")
+
 Přehled nástrojů zmíněných v této a předchozí kapitole podává @tab-role[tabulka]. Je z ní patrné, že každý z nich pokrývá jednu roli: Ansible konfiguraci systému, Bazel a Dockerfile sestavení, Kubernetes nasazování, bootc neměnný systém. Jedinými nástroji, které tyto role spojují do jednoho modelu, jsou Nix a jemu příbuzný GNU Guix. Jejich spojení s operačním systémem se věnuje následující kapitola.
 
 == Kombinace deklarativnosti a operačního systému
@@ -122,6 +127,8 @@ Pokud výsledek v cache není, Nix ho sestaví sám. Sestavení přitom probíh�
   caption: [Cesta od deklarace k nové generaci systému v Nix. Zdroj: vlastní zpracování dle @dolstra2006.],
 ) <obr-nix>
 
+#highlight("pro obrazky caption pod a zdroj odsazen pod caption v pravo")
+
 Pro opakovatelnost je klíčové, aby se neměnily ani samotné vstupy, například repozitář nixpkgs s definicemi balíčků. K tomu slouží takzvané flakes: Nix pro zajištění reprodukovatelnosti automaticky vytváří a používá soubor `flake.lock`, do kterého zapíše uzamčené specifikace všech vstupů @nixflake. Aktualizace pak znamená vědomou změnu tohoto souboru, kterou lze, stejně jako jakoukoli jinou změnu v repozitáři, kdykoli vrátit. Je ovšem třeba zmínit, že příkaz `nix flake` je dosud označen jako experimentální a jeho rozhraní se může měnit @nixflake.
 
 NixOS přenáší stejný princip z jednotlivých balíčků na celý operační systém. Jeho autoři vycházejí z toho, že stávající nástroje pro správu balíčků a konfigurace trpí imperativním modelem, ve kterém akce správce destruktivně mění stav systému. To vede k problémům, jako je nemožnost snadno vrátit změny, provozovat více verzí balíčku vedle sebe, deterministicky zopakovat konfiguraci na jiném stroji nebo spolehlivě aktualizovat systém. NixOS proto všechny statické části systému, tedy balíčky, konfigurační soubory i spouštěcí skripty, sestavuje čistými funkcemi a ukládá je jako neměnné @dolstra2010.
@@ -136,11 +143,20 @@ Pro úplnost je třeba zmínit i nevýhody. Jazyk Nix a celý model vyžadují n
 
 = Použité technologie
 
+#highlight("doplnit tabulku s prahledem nastroju a zarizeni")
+
 Kapitola shrnuje programy, služby a zařízení, které byly využity při tvorbě práce. Základu celé infrastruktury, tedy Nixu a NixOS, je věnován závěr předchozí kapitoly. Podrobný popis nasazených služeb a důvody jejich výběru jsou součástí #highlight("doplnit.")
 
 == Software
 
-=== Neovim a LazyVim
+#highlight("doplnit text")
+
+
+=== Terminálové emulátory
+
+#highlight("popsat kitty, tmux, zsh, starship")
+
+=== Editory kódu
 
 Konfigurace všech strojů i text této práce byly psány v editoru Neovim, terminálovém nástroji ovládaném převážně klávesnicí. Samotný Neovim obsahuje základní funkce, proto je nad ním použita vrstva LazyVim přidávající doplňování kódu, vyhledávání v souborech a zobrazení změn oproti poslední verzi.
 
@@ -151,7 +167,7 @@ Editor je stejně jako zbytek systému deklarován v Nixu. Rozšíření si nest
   caption: [Editor Neovim s otevřeným repozitářem projektu. Zdroj: vlastní snímek obrazovky.],
 ) <obr-neovim>
 
-=== Git a Gitea
+=== Správa kódu
 
 Veškerá konfigurace, skripty a text této práce jsou uloženy v jednom repozitáři systému pro správu verzí Git. Výjimku tvoří zašifrované klíče, které se importují z jiného repozitáře. Každá změna je tak dohledatelná a lze ji vrátit. U deklarativní konfigurace to znamená návrat k celé předchozí podobě infrastruktury.
 
@@ -170,44 +186,44 @@ Po každém nahrání změn do hlavní větve se spustí úloha `deploy` (@obr-s
   caption: [Průběh sestavení v Gitea Actions a na nixbuild.net. Zdroj: vlastní snímky obrazovky.],
 ) <obr-sestaveni>
 
-=== nixbuild.net
+=== Nasazování aktualizovaných verzí
 
-NAS má úsporný CPU a na sestavování konfigurací všech klientů mu nestačí výkon ani RAM. Při delších sestaveních se přetěžuje natolik, že přestane reagovat. Sestavování je proto přesunuto na nixbuild.net, placenou službu, která sestavuje balíčky Nix na svých serverech.
+NAS má úsporný CPU a na sestavování konfigurací všech klientů mu nestačí výkon ani RAM. Při delších sestaveních se přetěžuje natolik, že přestane reagovat. Sestavování je proto přesunuto na *nixbuild.net*, placenou službu, která sestavuje balíčky Nix na svých serverech.
 
 Nix s takovým použitím počítá. V konfiguraci stačí službu uvést jako vzdálený stroj pro sestavování (angl. _remote builder_), ke kterému se připojuje přes SSH. Služba podporuje i virtualizaci KVM, takže na ní běží i testy, které spouštějí celé systémy ve virtuálních strojích. Každé sestavení má vlastní stránku se spotřebou prostředků (@obr-sestaveni[obrázek] vpravo).
 
-=== Harmonia
 
-Hotové výsledky sestavení NAS zprostředkovává ostatním klientům přes vlastní binární cache Harmonia, jejíž konfigurace je otevřena na @obr-neovim[obrázku]. Klienti si tak novou verzi systému pouze stáhnou z NAS a nemusejí ji sestavovat znovu.
+Hotové výsledky sestavení NAS zprostředkovává ostatním klientům přes vlastní binární cache *Harmonia*, jejíž konfigurace je otevřena na @obr-neovim[obrázku]. Klienti si tak novou verzi systému pouze stáhnou z NAS a nemusejí ji sestavovat znovu.
 
-=== comin
 
-Nové verze systému nejsou na jednotlivé klienty nasazovány ručně. Každý má spuštěnou službu comin, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi s kryptograficky podepsanými změnami, sestaví ji a přepne systém na novou generaci. Po dokončení pošle na Telegram krátkou zprávu s popisem změny (@obr-telegram[obrázek]). Pro ruční nasazení, například ve chvíli, kdy NAS s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH napřímo.
+Nové verze systému nejsou na jednotlivé klienty nasazovány ručně. Každý má spuštěnou službu *comin*, která pravidelně kontroluje větev `deploy` v repozitáři. Jakmile v ní najde novou verzi s kryptograficky podepsanými změnami, sestaví ji a přepne systém na novou generaci. Po dokončení pošle na Telegram krátkou zprávu s popisem změny (@obr-telegram[obrázek]). Pro ruční nasazení, například ve chvíli, kdy NAS s Gitea není dostupný, slouží nástroj deploy-rs, který novou verzi nahraje na zvolený stroj přes SSH napřímo.
 
 #figure(
   image("figures/img/telegram-comin.png", width: 60%),
   caption: [Oznámení o úspěšném nasazení verze na NAS a notebook. Zdroj: vlastní snímek obrazovky.],
 ) <obr-telegram>
 
-=== Grafana a Beszel
+=== Monitoring
 
-Pro monitoring infrastruktury jsou využívány dva nástroje. Prvním je Grafana na NAS. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]).
+Pro monitoring infrastruktury jsou využívány dva nástroje. Prvním je *Grafana* na NAS. Zobrazuje metriky, které sbírá Prometheus, a systémové záznamy uložené v systému Loki. Nejčastěji je využíván přehled dostupnosti webových služeb (@obr-grafana[obrázek]).
 
 #figure(
   image("figures/img/grafana-endpoints.png", width: 85%),
   caption: [Přehled dostupnosti služeb v Grafaně. Zdroj: vlastní snímek obrazovky.],
 ) <obr-grafana>
 
-Dalším nástrojem je Beszel, jednoduchý monitoring složený z centrální aplikace a agenta na každém stroji (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru (edge), takže funguje i ve chvíli, kdy NAS neodpovídá.
+Dalším nástrojem je *Beszel*, jednoduchý monitoring složený z centrální aplikace a agenta na každém stroji (@obr-beszel[obrázek]). Centrální část běží na veřejném serveru (edge), takže funguje i ve chvíli, kdy NAS neodpovídá.
 
 #figure(
   image("figures/img/beszel.png", width: 85%),
   caption: [Přehled stavu v Beszelu. Zdroj: vlastní snímek obrazovky.],
 ) <obr-beszel>
 
-=== Vlastní utilita nixdiag
+=== Nixdiag
 
-Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj nixdiag, který je volně dostupný na portálu GitHub#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech hostů z repozitáře a vygeneruje webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace, odpovídá vždy aktuální verzi repozitáře.
+Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj *nixdiag*, který je volně dostupný na portálu GitHub#footnote[#link("https://github.com/kucendro/nixdiag")]. Načte konfigurace všech hostů z repozitáře a vygeneruje webovou dokumentaci s diagramy síťových toků, stromem modulů a přehledem obsahu jednotlivých systémů (@obr-nixdiag[obrázek]). Protože dokumentace vzniká přímo z konfigurace, odpovídá vždy aktuální verzi repozitáře.
+
+#highlight("Rozepsat nixdiag, jak funguje, pridat ER diagram, odkazat na prilohu, Doplnit v1 a v2 (po konferenci v krakowe, zminit jeji prinos. Protoze opptimalizace cache, a pod... prehlady o mistu (pro optimalizaci cache, uloziste a pod)). Doplnit screenshot Closures protoze je to zajimave. Mozna do nixdiag doplnit graf pr generovani poctu balicku. Mam tam velikost, ale spise i pocet, at je to videt. VLASTNI KAPITOLA!!!")
 
 #figure(
   [
@@ -223,27 +239,26 @@ Aby měla infrastruktura vždy aktuální dokumentaci, byl vytvořen nástroj ni
   caption: [Velikost balíčků v systému NAS vygenerovaná nástrojem nixdiag. Zdroj: vlastní zpracování.],
 ) <obr-nixdiag>
 
-=== Typst
-
-Tato dokumentace je psána v systému Typst. Dokumentace leží ve stejném repozitáři jako konfigurace, její změny lze sledovat v Gitu a PDF se sestaví automaticky při její změně.
 
 == Inference
 
 Inferencí se rozumí spouštění již natrénovaného jazykového modelu (LLM). V této práci byly jazykové modely využívány primárně k ladění (angl. _debugging_).
 
-=== Anthropic
+=== Anthropic, PBC
 
 Využívány byly primárně modely Claude od společnosti Anthropic. Inference probíhá na serverech společnosti, nikoli na vlastní infrastruktuře, což je vědomou výjimkou z principu, na kterém práce stojí. Provozování na vlastním hardwaru je extrémně finančně náročné.
 
-=== Claude Code
-
-Modely byly využívány přes program Claude Code. Kromě ladění pomáhal s konfigurací, rešerší a vizualizacemi. Změny konfigurace, na kterých se podílel, procházejí stejnými testy jako všechny ostatní.
+Modely byly využívány přes program *Claude Code*. Kromě ladění pomáhal s konfigurací, rešerší a vizualizacemi. Změny konfigurace, na kterých se podílel, procházejí stejnými testy jako všechny ostatní.
 
 == Fyzická zařízení
+
+#highlight("doplnit neco")
 
 === Klienti
 
 Infrastruktura sestává z následujícího hardwaru:
+
+#highlight("doplnit nejaky text nenechavat jen seznam")
 
 - *NAS*: domácí server s CPU Intel N100
 - *EDGE*: VPS pronajatý u společnosti Hetzner s veřejnou IP adresou (region Frankfurt)
@@ -262,17 +277,14 @@ Oba notebooky zachycuje @obr-pocitace[obrázek].
   caption: [Notebooky mac (vlevo) a nixbook (vpravo). Anténa HA ZBT-2 (vlevo) a server NAS (vpravo) na polici. Zdroj: vlastní fotografie.],
 ) <obr-pocitace>
 
-=== Mobilní telefon
+=== Další zařízení
 
 Všechny fotografie v této práci byly pořízeny mobilním telefonem HONOR Magic V3. Do práce byly převzaty z vlastní fotogalerie Immich, která běží na NAS. Pomocí aplikace Termux a nástroje mosh #highlight("doplnit pozdeji jak je mosh integrovan") lze přistupovat ke vzdálenému terminálu všech zařízení a díky přístupu přes VPN také ke službám.
 
-=== Home Assistant Connect ZBT-2
 
-K NAS je připojen adaptér Home Assistant Connect ZBT-2 s rádiem pro bezdrátovou síť Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), propojující zařízení v síti Thread s domácí sítí, a Home Assistant (HA) přes něj ovládá zařízení se standardem Matter.
+K NAS je připojen adaptér *Home Assistant Connect ZBT-2* s rádiem pro bezdrátovou síť Thread. Server s ním funguje jako hraniční směrovač (angl. _border router_), propojující zařízení v síti Thread s domácí sítí, a Home Assistant (HA) přes něj ovládá zařízení se standardem Matter.
 
-=== Bambu Lab P1P
-
-Na 3D tiskárně Bambu Lab P1P byly vytištěny díly konstrukce pro upevnění základní desky NAS.
+Na 3D tiskárně *Bambu Lab P1P* byly vytištěny díly konstrukce pro upevnění základní desky NAS.
 
 #heading(numbering: none)[Závěr]
 

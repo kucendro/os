@@ -8,6 +8,8 @@ in
     enable = true;
     host = "127.0.0.1";
     inherit port;
+    environment.HEARTBEAT_INTERVAL = "300";
+    environmentFile = config.sops.templates."beszel-hub-env".path;
   };
 
   nixdiag.units.beszel = {

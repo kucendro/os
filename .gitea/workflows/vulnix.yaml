@@ -1,8 +1,6 @@
 name: vulnix
 
 on:
-  schedule:
-    - cron: "30 5 * * *"
   workflow_dispatch:
 
 env:

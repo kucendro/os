@@ -1,4 +1,4 @@
-{ me, ... }:
+{ config, me, ... }:
 
 let
   port = 3006;
@@ -16,7 +16,12 @@ in
       CRAWLER_FULL_PAGE_ARCHIVE = "true";
       CRAWLER_VIDEO_DOWNLOAD = "true";
       CRAWLER_VIDEO_DOWNLOAD_MAX_SIZE = "-1";
+      OPENAI_BASE_URL = "https://openrouter.ai/api/v1";
+      INFERENCE_TEXT_MODEL = "deepseek/deepseek-v4.1-flash-1017";
+      INFERENCE_IMAGE_MODEL = "deepseek/deepseek-v4.1-flash-1017";
+      EMBEDDING_TEXT_MODEL = "qwen/qwen3-embedding-8b";
     };
+    environmentFile = config.sops.templates.karakeep-env.path;
   };
 
   nixdiag.units.karakeep.ports = [ port ];

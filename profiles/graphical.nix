@@ -32,7 +32,22 @@
     XDG_SESSION_DESKTOP = "Hyprland";
   };
 
-  programs.hyprland.enable = true;
+  programs = {
+    hyprland.enable = true;
+
+    chromium = {
+      enable = true;
+      extensions = builtins.attrValues {
+        ublock-origin-lite = "ddkjiahejlhfcafbddmgiahcphecmpfh";
+        bitwarden = "nngceckbapebfimnlniiiahkandclblb";
+        claude = "fcoeoabgfenejglbffodgkkbkcdhcgfn";
+        duckduckgo = "bkdgflcldnnnapblkhphbgpggdiikppg";
+        karakeep = "kgcjekpmcjjogibpjebkhaanilehneje";
+        vimium = "dbepggeogbaibhgnhhndojpepiihcmeb";
+        zotero = "ekhagklcjbdpajgpjgmbionohlpdbjgc";
+      };
+    };
+  };
 
   home-manager.users.${me.name}.imports = [
     inputs.noctalia.homeModules.default

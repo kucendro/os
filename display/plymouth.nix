@@ -2,7 +2,7 @@
   boot.plymouth.enable = true;
 
   stylix.targets.plymouth = {
-    logo = ./boot.png;
+    logo = ./boot-light.png;
     logoAnimated = false;
   };
 }

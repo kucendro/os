@@ -42,15 +42,15 @@ in
           gaps_in = 6;
           gaps_out = 12;
           border_size = 1;
-          "col.active_border" = lib.mkForce "rgb(${c.base04})";
-          "col.inactive_border" = lib.mkForce "rgb(${c.base02})";
+          "col.active_border" = lib.mkForce "rgb(${c.base05})";
+          "col.inactive_border" = lib.mkForce "rgb(${c.base00})";
           resize_on_border = false;
           allow_tearing = false;
           layout = "dwindle";
         };
 
         decoration = {
-          rounding = 6;
+          rounding = 0;
           shadow.enabled = false;
           blur = {
             enabled = true;

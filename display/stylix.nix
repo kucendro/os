@@ -7,9 +7,9 @@
       chromium.enable = false;
       kmscon.enable = false;
     };
-    image = ./wallpaper.png;
-    polarity = "dark";
-    base16Scheme = ./carbonfox.yaml;
+    image = ./wallpaper.jpg;
+    polarity = "light";
+    base16Scheme = ./fog.yaml;
     cursor = {
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Ice";

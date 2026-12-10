@@ -171,6 +171,11 @@
       };
     };
 
+    yazi = {
+      enable = true;
+      shellWrapperName = "f";
+    };
+
     atuin = {
       enable = true;
       enableZshIntegration = true;

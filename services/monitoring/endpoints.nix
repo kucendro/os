@@ -124,6 +124,8 @@ in
 
   mesh.ports.prometheus = prometheusPort;
 
+  services.grafana.declarativePlugins = [ pkgs.grafanaPlugins.prometheus ];
+
   services.grafana.provision = {
     enable = true;
     datasources.settings.datasources = [

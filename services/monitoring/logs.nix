@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 let
   port = 3100;
@@ -63,6 +63,8 @@ in
 
   systemd.services.loki.unitConfig.RequiresMountsFor = [ "/mnt/data" ];
   systemd.tmpfiles.rules = [ "d ${dataDir} 0700 loki loki -" ];
+
+  services.grafana.declarativePlugins = [ pkgs.grafanaPlugins.loki ];
 
   services.grafana.provision.datasources.settings.datasources = [
     {

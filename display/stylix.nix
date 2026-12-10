@@ -10,6 +10,7 @@
     image = ./wallpaper.jpg;
     polarity = "light";
     base16Scheme = ./fog.yaml;
+    opacity.terminal = 0.7;
     cursor = {
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Ice";

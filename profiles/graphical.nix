@@ -53,6 +53,7 @@
     inputs.noctalia.homeModules.default
     ../display/hyprland.nix
     ../display/noctalia.nix
+    ../display/neovim.nix
     ../home/graphical.nix
     ../home/browser.nix
   ];

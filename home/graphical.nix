@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   inputs,
@@ -64,7 +65,7 @@
   };
 
   programs = {
-    kitty = lib.mkForce {
+    kitty = {
       enable = true;
       settings = {
         confirm_os_window_close = 0;
@@ -72,6 +73,7 @@
         enable_audio_bell = false;
         mouse_hide_wait = "-1.0";
         background_blur = 5;
+        transparent_background_colors = config.lib.stylix.colors.withHashtag.base01;
       };
     };
   };

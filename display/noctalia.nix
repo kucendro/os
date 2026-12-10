@@ -48,6 +48,7 @@ let
           format = "{:%H:%M}";
           center_text = true;
           background = false;
+          shadow = false;
         };
       };
       "media@${output}" =
@@ -57,6 +58,7 @@ let
           settings = {
             layout = "vertical";
             background = false;
+            shadow = false;
             hide_when_no_media = true;
           };
         };
@@ -77,6 +79,11 @@ let
       };
     }
   ) lockOutputs;
+
+  capsule = id: members: {
+    inherit id members;
+    radius = 0.0;
+  };
 in
 {
   wayland.windowManager.hyprland.settings.layer_rule = [
@@ -90,7 +97,28 @@ in
   programs.noctalia = {
     enable = true;
 
+    customPalettes.stylix.light = {
+      mPrimary = "#333333";
+      mOnPrimary = "#cccccc";
+      mSecondary = "#474747";
+      mOnSecondary = "#cccccc";
+      mTertiary = "#727272";
+      mOnTertiary = "#ffffff";
+      mError = "#c67777";
+      mOnError = "#1e1e1e";
+      mSurface = "#cccccc";
+      mOnSurface = "#333333";
+      mSurfaceVariant = "#c2c2c2";
+      mOnSurfaceVariant = "#555555";
+      mOutline = "#9a9a9a";
+      mShadow = "#000000";
+      mHover = "#aeaeae";
+      mOnHover = "#1e1e1e";
+      inherit (config.programs.noctalia.customPalettes.stylix.dark) terminal;
+    };
+
     settings = {
+
       shell = {
         avatar_path = "${inputs.secrets}/jensen.jpg";
         lang = "en";
@@ -255,20 +283,29 @@ in
         center = [ "clock" ];
         end = [
           "media"
-          "divider"
-          "bar"
-          "tailnet"
-          "syncthing"
-          "bluetooth"
-          "lidguard"
-          "divider"
-          "volume"
-          "network"
-          "battery"
-          "divider"
-          "notifications"
-          "clipboard"
-          "tray"
+          "group:connectivity"
+          "group:status"
+          "group:system"
+        ];
+
+        capsule_group = [
+          (capsule "connectivity" [
+            "bar"
+            "tailnet"
+            "syncthing"
+            "bluetooth"
+            "lidguard"
+          ])
+          (capsule "status" [
+            "volume"
+            "network"
+            "battery"
+          ])
+          (capsule "system" [
+            "notifications"
+            "clipboard"
+            "tray"
+          ])
         ];
       };
 
@@ -302,11 +339,6 @@ in
           hide_when_no_media = true;
         };
 
-        divider = {
-          type = "text";
-          text = "│";
-          color = "outline_variant";
-        };
         bar.type = "icefish/phone-connect:bar";
         tailnet = {
           type = "rylos/tailnet:bar";

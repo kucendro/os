@@ -4,6 +4,9 @@ _default:
 check:
   nix flake check --no-build
 
+build:
+  nix flake check
+
 update input:
   nix flake update {{input}}
 

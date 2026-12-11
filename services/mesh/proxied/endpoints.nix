@@ -46,6 +46,9 @@ in
   n8n = {
     address = nas "n8n";
   };
+  windmill = {
+    address = nas "windmill";
+  };
   #shelf = {
   #  address = nas "calibre-web";
   #};

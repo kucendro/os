@@ -10,6 +10,12 @@ update input:
 switch:
   nh os switch .
 
+static-analysis:
+  statix check
+
+dead-code-analysis:
+  deadnix --fail
+
 deploy target:
   deploy -s .#{{target}}
 

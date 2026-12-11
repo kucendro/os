@@ -2,12 +2,9 @@
 
 <hr>
 
-<samp>This system is my best attempt at recreating a personal, "Apple like"
-ecosystem through a powerful yet simple principle: declare everything that can
-be declared. It is only possible because enough people grew tired of endless
-repetitive configuration, and of the fatal mistakes waiting along that path. So
-we have Nix, in my opinion the best open source language in its class for
-declaring your vision.</samp>
+<samp>This system is my best attempt at recreating a personal ecosystem through a powerful yet simple principle ~ declare everything that can
+be declared. It is only possible because enough people grew tired of endless,
+repetitive processes.</samp>
 
 <samp>Am I dumb this is public? Probably yes... nobody pays me tho..</samp>
 
@@ -18,6 +15,11 @@ declaring your vision.</samp>
 |                              Graduation work (expected Q1 2027)                              |
 | :------------------------------------------------------------------------------------------: |
 | [![Maturita, first page](./papers/maturita/pdf/preview.png)](./papers/maturita/pdf/main.pdf) |
+
+### Thanks for reviewing
+
+- [Jiří Klimeš](https://klimes.dev/)
+- Bc. [Dominik Novotný](https://www.researchgate.net/profile/Dominik-Novotny)
 
 ### Status
 

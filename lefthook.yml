@@ -4,9 +4,19 @@ pre-commit:
       glob: "*.{nix}"
       run: nixfmt {staged_files}
       stage_fixed: true
+
+    statix:
+      glob: "*.nix"
+      run: nix develop --command sh -c 'rc=0; for f; do statix check "$f" || rc=1; done; exit $rc' statix {staged_files}
+
+    dead-code:
+      glob: "*.nix"
+      run: nix develop --command deadnix --fail {staged_files}
+
     papers:
       glob: "*.{typ,bib}"
       run: nix develop --command just paper && git add papers/*/pdf
+
 pre-push:
   follow: true
   commands:

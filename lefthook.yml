@@ -1,13 +1,14 @@
 pre-commit:
+  parallel: true
   commands:
     format:
       glob: "*.{nix}"
       run: nixfmt {staged_files}
       stage_fixed: true
 
-    statix:
+    static-analysis:
       glob: "*.nix"
-      run: nix develop --command sh -c 'rc=0; for f; do statix check "$f" || rc=1; done; exit $rc' statix {staged_files}
+      run: nix develop --command statix check
 
     dead-code:
       glob: "*.nix"

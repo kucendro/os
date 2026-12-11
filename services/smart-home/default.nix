@@ -5,7 +5,7 @@
     ./home-assistant
     ./otbr.nix
     ./music-assistant.nix
-    ./frigate.nix
+    # ./frigate.nix
     # ./ledfx.nix
   ];
 }

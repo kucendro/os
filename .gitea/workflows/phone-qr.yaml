@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - services/phones/**
-      - display/carbonfox.yaml
+      - display/fog.yaml
   workflow_dispatch:
 
 env:

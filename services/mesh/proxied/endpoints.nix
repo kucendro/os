@@ -25,9 +25,9 @@ in
   assistant = {
     address = nas "home-assistant";
   };
-  cameras = {
-    address = nas "frigate";
-  };
+  # cameras = {
+  #   address = nas "frigate";
+  # };
   qore = {
     address = nas "qore";
   };

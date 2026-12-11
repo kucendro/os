@@ -39,6 +39,6 @@ let
       + builtins.readFile ./termux-setup.sh;
     };
 
-  termuxPhones = lib.filterAttrs (name: phone: phone.os == "android") me.phones;
+  termuxPhones = lib.filterAttrs (_name: phone: phone.os == "android") me.phones;
 in
 lib.mapAttrs mkTermuxSetup termuxPhones

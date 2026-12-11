@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   services.grafana = {
     settings.dashboards.default_home_dashboard_path = "${./dashboards/home.json}";

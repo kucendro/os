@@ -77,15 +77,8 @@
     {
       self,
       nixpkgs,
-      sops-nix,
-      noctalia,
-      home-manager,
-      stylix,
       disko,
-      nix-darwin,
-      nixos-generators,
       deploy-rs,
-      secrets,
       nixdiag,
       ...
     }@inputs:

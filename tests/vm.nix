@@ -94,12 +94,14 @@ in
       vm-bind-sources = lib.concatMapStrings (fs: "mkdir -p ${fs.device}\n") (lib.attrValues binds);
     };
 
-    systemd.services."serial-getty@ttyS0".enable = lib.mkForce false;
+    systemd = {
+      services."serial-getty@ttyS0".enable = lib.mkForce false;
 
-    systemd.targets.timers.enable = lib.mkForce false;
+      targets.timers.enable = lib.mkForce false;
 
-    systemd.services.postgresql = lib.mkIf config.services.postgresql.enable {
-      serviceConfig.TimeoutSec = lib.mkForce 600;
+      services.postgresql = lib.mkIf config.services.postgresql.enable {
+        serviceConfig.TimeoutSec = lib.mkForce 600;
+      };
     };
 
     services.tailscale.authKeyFile = lib.mkForce null;

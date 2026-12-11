@@ -1,5 +1,3 @@
-{ ... }:
-
 let
   port = 2283;
   mediaLocation = "/mnt/data/immich";

@@ -12,16 +12,22 @@
 
   ec2.efi = true;
 
-  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
+  boot = {
+    kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
 
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
-  boot.loader.timeout = lib.mkForce 1;
+    loader = {
+      systemd-boot.enable = lib.mkForce false;
+      efi.canTouchEfiVariables = lib.mkForce false;
+      timeout = lib.mkForce 1;
+    };
+  };
 
-  services.openssh.settings.PermitRootLogin = lib.mkForce "no";
+  services = {
+    openssh.settings.PermitRootLogin = lib.mkForce "no";
 
-  services.fwupd.enable = lib.mkForce false;
-  services.udisks2.enable = lib.mkForce false;
+    fwupd.enable = lib.mkForce false;
+    udisks2.enable = lib.mkForce false;
+  };
 
   stylix.targets.grub.enable = lib.mkForce false;
 }

@@ -15,18 +15,20 @@ let
     ;
 
   homeManagerConfig = profile: {
-    home-manager.useGlobalPkgs = true;
-    home-manager.useUserPackages = true;
-    home-manager.backupFileExtension = "backup";
-    home-manager.extraSpecialArgs = {
-      inherit
-        inputs
-        me
-        profile
-        flakeDir
-        ;
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      backupFileExtension = "backup";
+      extraSpecialArgs = {
+        inherit
+          inputs
+          me
+          profile
+          flakeDir
+          ;
+      };
+      users.${me.name} = import ../home/home.nix;
     };
-    home-manager.users.${me.name} = import ../home/home.nix;
   };
 
   sopsModule = hostName: inputs.secrets + "/sops/${hostName}.nix";

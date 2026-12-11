@@ -18,11 +18,13 @@
 
   users.extraGroups.libvirtd.members = [ me.name ];
 
-  environment.variables.LIBVIRT_DEFAULT_URI = "qemu:///system";
+  environment = {
+    variables.LIBVIRT_DEFAULT_URI = "qemu:///system";
 
-  environment.etc."virtio-win.iso".source = pkgs.virtio-win.src;
+    etc."virtio-win.iso".source = pkgs.virtio-win.src;
 
-  environment.systemPackages = [
-    pkgs.virt-viewer
-  ];
+    systemPackages = [
+      pkgs.virt-viewer
+    ];
+  };
 }

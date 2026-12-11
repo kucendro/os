@@ -7,7 +7,7 @@ system:
 
 let
   pkgs = nixpkgs.legacyPackages.${system};
-  lib = nixpkgs.lib;
+  inherit (nixpkgs) lib;
 
   packages = self.packages.${system};
   apps = self.apps.${system};

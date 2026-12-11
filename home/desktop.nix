@@ -1,4 +1,3 @@
-{ ... }:
 let
   dpms = action: "hyprctl dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
 in

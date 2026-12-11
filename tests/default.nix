@@ -9,7 +9,7 @@ system:
 
 let
   pkgs = nixpkgs.legacyPackages.${system};
-  lib = nixpkgs.lib;
+  inherit (nixpkgs) lib;
 
   overrides = {
     edge.virtualisation.memorySize = 2048;

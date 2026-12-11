@@ -6,7 +6,7 @@ in
 {
   services.rmfakecloud = {
     enable = true;
-    port = port;
+    inherit port;
     storageUrl = "https://remarkable.${me.domains.home}";
     logLevel = "warn";
   };

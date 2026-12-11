@@ -1,5 +1,3 @@
-{ ... }:
-
 let
   port = 8095;
   streamPort = 8097;

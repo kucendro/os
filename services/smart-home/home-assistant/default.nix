@@ -153,12 +153,25 @@ in
     extraArgs = [ "--ble-proxy" ];
   };
 
-  systemd.services.matterjs-server.serviceConfig.ExecStartPre =
-    "${pkgs.findutils}/bin/find -H %S/matterjs-server -maxdepth 2 ( -name matter.lock -o -name matter.pid ) -delete";
+  systemd = {
+    services.matterjs-server.serviceConfig.ExecStartPre = "${pkgs.findutils}/bin/find -H %S/matterjs-server -maxdepth 2 ( -name matter.lock -o -name matter.pid ) -delete";
 
-  systemd.services.home-assistant = {
-    unitConfig.RequiresMountsFor = [ "/mnt/data" ];
-    after = [ "matterjs-server.service" ];
+    services.home-assistant = {
+      unitConfig.RequiresMountsFor = [ "/mnt/data" ];
+      after = [ "matterjs-server.service" ];
+    };
+
+    tmpfiles.rules = [
+      "d ${configDir} 0700 hass hass -"
+      "d ${configDir}/themes 0755 hass hass -"
+      "d ${configDir}/www 0755 hass hass -"
+      # Blender-rendered floorplan layers, served at /local/floorplan/
+      "L+ ${configDir}/www/floorplan - - - - ${./floorplan}"
+      "f ${configDir}/automations.yaml 0644 hass hass - []"
+      "f ${configDir}/scripts.yaml 0644 hass hass -"
+      "f ${configDir}/scenes.yaml 0644 hass hass -"
+      "Z ${configDir} - hass hass -"
+    ];
   };
 
   boot.kernelModules = [
@@ -168,18 +181,6 @@ in
 
   hardware.bluetooth.enable = true;
   boot.kernel.sysctl."net.netfilter.nf_conntrack_udp_timeout_stream" = 3600;
-
-  systemd.tmpfiles.rules = [
-    "d ${configDir} 0700 hass hass -"
-    "d ${configDir}/themes 0755 hass hass -"
-    "d ${configDir}/www 0755 hass hass -"
-    # Blender-rendered floorplan layers, served at /local/floorplan/
-    "L+ ${configDir}/www/floorplan - - - - ${./floorplan}"
-    "f ${configDir}/automations.yaml 0644 hass hass - []"
-    "f ${configDir}/scripts.yaml 0644 hass hass -"
-    "f ${configDir}/scenes.yaml 0644 hass hass -"
-    "Z ${configDir} - hass hass -"
-  ];
 
   mesh.ports.home-assistant = port;
 

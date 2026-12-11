@@ -44,22 +44,26 @@ let
   };
 in
 {
-  systemd.services."backup-metrics@" = {
-    description = "Push backup heartbeat for %i to the pushgateway";
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${lib.getExe backup-metrics} %i";
+  systemd = {
+    services = {
+      "backup-metrics@" = {
+        description = "Push backup heartbeat for %i to the pushgateway";
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${lib.getExe backup-metrics} %i";
+        };
+      };
+
+      btrbk-data = {
+        onSuccess = [ "backup-metrics@local.service" ];
+        onFailure = [ "telegram-notify@%n.service" ];
+      };
+
+      restic-backups-hetzner = {
+        onSuccess = [ "backup-metrics@hetzner.service" ];
+        onFailure = [ "telegram-notify@%n.service" ];
+      };
     };
-  };
-
-  systemd.services.btrbk-data = {
-    onSuccess = [ "backup-metrics@local.service" ];
-    onFailure = [ "telegram-notify@%n.service" ];
-  };
-
-  systemd.services.restic-backups-hetzner = {
-    onSuccess = [ "backup-metrics@hetzner.service" ];
-    onFailure = [ "telegram-notify@%n.service" ];
   };
 
   services.grafana.provision = {

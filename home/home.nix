@@ -16,24 +16,28 @@
     ../development/tools.nix
   ];
 
-  home.sessionVariables = {
-    KUBECONFIG = "${config.home.homeDirectory}/.kube/work-prod:${config.home.homeDirectory}/.kube/work-test";
-    PNPM_HOME = "${config.home.homeDirectory}/.local/share/pnpm";
-    NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.npm";
+  home = {
+    sessionVariables = {
+      KUBECONFIG = "${config.home.homeDirectory}/.kube/work-prod:${config.home.homeDirectory}/.kube/work-test";
+      PNPM_HOME = "${config.home.homeDirectory}/.local/share/pnpm";
+      NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.npm";
+    };
+
+    sessionPath = [
+      "${config.home.homeDirectory}/.local/share/pnpm"
+      "${config.home.homeDirectory}/.npm/bin"
+    ];
+
+    packages = with pkgs; [
+      fd
+      lsd
+      tldr
+      jq
+      yq
+    ];
+
+    stateVersion = "25.11";
   };
-
-  home.sessionPath = [
-    "${config.home.homeDirectory}/.local/share/pnpm"
-    "${config.home.homeDirectory}/.npm/bin"
-  ];
-
-  home.packages = with pkgs; [
-    fd
-    lsd
-    tldr
-    jq
-    yq
-  ];
 
   programs.home-manager = {
     enable = true;
@@ -191,6 +195,4 @@
       };
     };
   };
-
-  home.stateVersion = "25.11";
 }

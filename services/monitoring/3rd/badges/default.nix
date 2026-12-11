@@ -25,26 +25,28 @@ let
   };
 in
 {
-  systemd.tmpfiles.rules = [ "d ${webroot} 0755 nginx nginx - -" ];
+  systemd = {
+    tmpfiles.rules = [ "d ${webroot} 0755 nginx nginx - -" ];
 
-  systemd.services.metric-badges = {
-    description = "Generate shields.io status badges from Prometheus";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "nginx";
-      Group = "nginx";
-      ExecStart = lib.getExe gen;
+    services.metric-badges = {
+      description = "Generate shields.io status badges from Prometheus";
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "nginx";
+        Group = "nginx";
+        ExecStart = lib.getExe gen;
+      };
     };
-  };
 
-  systemd.timers.metric-badges = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "2min";
-      OnCalendar = "*:0/2";
-      Persistent = true;
+    timers.metric-badges = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "2min";
+        OnCalendar = "*:0/2";
+        Persistent = true;
+      };
     };
   };
 

@@ -26,19 +26,23 @@ in
 
   nixdiag.units.karakeep.ports = [ port ];
 
-  systemd.tmpfiles.rules = [
-    "d /mnt/data/karakeep 0700 karakeep karakeep -"
-  ];
+  systemd = {
+    tmpfiles.rules = [
+      "d /mnt/data/karakeep 0700 karakeep karakeep -"
+    ];
+
+    services = {
+      karakeep-init.unitConfig.RequiresMountsFor = [ "/var/lib/karakeep" ];
+      karakeep-workers.unitConfig.RequiresMountsFor = [ "/var/lib/karakeep" ];
+      karakeep-web.unitConfig.RequiresMountsFor = [ "/var/lib/karakeep" ];
+    };
+  };
 
   fileSystems."/var/lib/karakeep" = {
     device = "/mnt/data/karakeep";
     fsType = "none";
     options = [ "bind" ];
   };
-
-  systemd.services.karakeep-init.unitConfig.RequiresMountsFor = [ "/var/lib/karakeep" ];
-  systemd.services.karakeep-workers.unitConfig.RequiresMountsFor = [ "/var/lib/karakeep" ];
-  systemd.services.karakeep-web.unitConfig.RequiresMountsFor = [ "/var/lib/karakeep" ];
 
   mesh.ports.karakeep = port;
 }

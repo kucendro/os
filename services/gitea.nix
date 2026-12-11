@@ -113,19 +113,21 @@ in
     chown gitea-runner:gitea-runner /var/lib/gitea-runner/.ssh/config
   '';
 
-  systemd.services.gitea-runner-nas = runnerService;
-  # systemd.services.gitea-runner-ubuntu = runnerService;
+  systemd = {
+    services.gitea-runner-nas = runnerService;
+    # services.gitea-runner-ubuntu = runnerService;
+
+    services.gitea.unitConfig.RequiresMountsFor = [ "/mnt/data" ];
+
+    tmpfiles.rules = [
+      "d /var/lib/gitea-runner/gcroots 0755 gitea-runner gitea-runner - -"
+    ];
+  };
 
   programs.git = {
     enable = true;
     config.gpg.ssh.allowedSignersFile = config.sops.templates.allowed-signers.path;
   };
-
-  systemd.services.gitea.unitConfig.RequiresMountsFor = [ "/mnt/data" ];
-
-  systemd.tmpfiles.rules = [
-    "d /var/lib/gitea-runner/gcroots 0755 gitea-runner gitea-runner - -"
-  ];
 
   mesh.ports = {
     gitea = httpPort;

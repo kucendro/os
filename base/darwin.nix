@@ -12,7 +12,11 @@
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
-  system.primaryUser = me.name;
+
+  system = {
+    primaryUser = me.name;
+    stateVersion = 6;
+  };
 
   users.users.${me.name} = {
     home = "/Users/${me.name}";
@@ -24,11 +28,12 @@
     optimise.automatic = true;
   };
 
-  programs.zsh.enable = true;
-
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = false;
+  programs = {
+    zsh.enable = true;
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = false;
+    };
   };
 
   homebrew = {
@@ -46,13 +51,19 @@
 
   services.tailscale.enable = true;
 
-  system.stateVersion = 6;
+  sops = {
+    age = {
+      keyFile = "/Users/${me.name}/.config/sops/age/keys.txt";
+      sshKeyPaths = [ ];
+    };
 
-  sops.age.keyFile = "/Users/${me.name}/.config/sops/age/keys.txt";
-  sops.age.sshKeyPaths = [ ];
-  sops.gnupg.sshKeyPaths = [ ];
+    gnupg.sshKeyPaths = [ ];
+  };
 
-  environment.variables.NH_FLAKE = "/Users/${me.name}/${flakeDir}";
-  environment.systemPath = [ "/opt/homebrew/bin" ];
-  environment.systemPackages = [ pkgs.nh ];
+  environment = {
+    variables.NH_FLAKE = "/Users/${me.name}/${flakeDir}";
+    systemPath = [ "/opt/homebrew/bin" ];
+    systemPackages = [ pkgs.nh ];
+  };
+
 }

@@ -82,18 +82,17 @@
 
   environment.enableAllTerminfo = true;
 
-  programs.mosh.enable = true;
-
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = false;
-  };
-
-  programs.nix-ld.enable = true;
-
-  programs.nh = {
-    enable = true;
-    flake = "/home/${me.name}/${flakeDir}";
+  programs = {
+    mosh.enable = true;
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = false;
+    };
+    nix-ld.enable = true;
+    nh = {
+      enable = true;
+      flake = "/home/${me.name}/${flakeDir}";
+    };
   };
 
   virtualisation.docker = {

@@ -9,7 +9,11 @@
 {
   time.timeZone = me.timeZone;
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    allowBroken = false;
+    allowAliases = false;
+  };
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 

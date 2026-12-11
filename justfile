@@ -1,17 +1,11 @@
-time := datetime_utc("%Y%m%dT%H%M%SZ")
-user := env('USER', 'unidentified')
-
 _default:
     @just --list
 
 check:
-  nix flake check
+  nix flake check --no-build
 
 update input:
   nix flake update {{input}}
-
-build:
-  nh os build .
 
 switch:
   nh os switch .

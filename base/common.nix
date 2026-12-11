@@ -12,7 +12,7 @@
   nixpkgs.config = {
     allowUnfree = true;
     allowBroken = false;
-    allowAliases = false;
+    allowAliases = true;
   };
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;

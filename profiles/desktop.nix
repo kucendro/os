@@ -28,11 +28,7 @@
   };
 
   services = {
-    avahi = {
-      enable = true;
-      publish.enable = true;
-      publish.userServices = true;
-    };
+    avahi.enable = true;
 
     greetd = {
       enable = true;
@@ -45,7 +41,6 @@
     };
 
     pipewire = {
-      jack.enable = true;
       raopOpenFirewall = true;
       extraConfig.pipewire."91-raop-discover" = {
         "context.modules" = [
@@ -93,7 +88,7 @@
     foremost
     sqlmap
     lycheeslicer
-    libreoffice-qt-fresh
+    libreoffice-qt-stable
     gnome-calculator
     discord
     google-chrome

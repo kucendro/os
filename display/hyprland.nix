@@ -15,7 +15,7 @@ let
     "LC_TIME=en_US.UTF-8 noctalia"
   ]
   ++ lib.optionals (!isStream) [
-    "beeper & slack"
+    "beeper & slack && netbird-ui"
   ];
 
   allow =

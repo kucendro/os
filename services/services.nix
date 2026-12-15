@@ -21,6 +21,7 @@
         ClientAliveCountMax = 2;
       };
     };
+    netbird.enable = true;
     fwupd.enable = true;
     fstrim.enable = true;
     iperf3.enable = true;

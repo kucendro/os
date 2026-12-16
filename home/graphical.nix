@@ -15,7 +15,7 @@
       vial
       audacity
       element-desktop
-      davinci-resolve
+      # davinci-resolve
       telegram-desktop
       music-assistant-desktop
       blender
@@ -48,7 +48,7 @@
       grim
       slurp
       anki
-      # zotero
+      zotero
       jupyter
     ]
     ++ lib.attrValues (import ../packages/artcraft.nix { inherit pkgs lib; });

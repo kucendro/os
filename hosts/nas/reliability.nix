@@ -26,6 +26,12 @@
   boot.kernelParams = [ "panic=10" ];
   boot.kernel.sysctl."kernel.panic_on_oops" = 1;
 
-  # setting added after fatal crash of nas during build
-  nix.settings.fsync-store-paths = true;
+  nix.settings = {
+    # setting added after fatal crash of nas during build
+    fsync-store-paths = true;
+
+    # make sure there is some space before build
+    min-free = 20 * 1024 * 1024 * 1024;
+    max-free = 60 * 1024 * 1024 * 1024;
+  };
 }

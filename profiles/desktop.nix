@@ -77,18 +77,13 @@
     vscode
     phpstorm
     jetbrains.pycharm
-    rust-rover
-    orca-slicer
     bambu-studio
-    prusa-slicer
     wireshark
     metasploit
     aircrack-ng
     hashcat
     foremost
     sqlmap
-    lycheeslicer
-    libreoffice-qt-stable
     gnome-calculator
     discord
     google-chrome

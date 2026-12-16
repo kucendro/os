@@ -110,10 +110,9 @@
         gstats = "tokei";
         j = "just";
         p = "python";
-        qore = "cd ~/qore/ && cargo run --release --bin qore";
         link-phone = "adb tcpip 5555";
         options = "manix";
-
+        switch = "nh os switch";
       };
       initContent = ''
         eval "$(${pkgs.any-nix-shell}/bin/any-nix-shell zsh --info-right)"

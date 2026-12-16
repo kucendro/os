@@ -7,12 +7,12 @@
     ./data.nix
     ./reliability.nix
     ./nixbuild.nix
-    # ./tethering.nix
+    # ./tethering.nix | kinda good net, this used to be for hotspot in case of wifi fail
     ../../services/mesh/subnet-router.nix
     ../../services/smart-home
     ../../services/dockerized/qore.nix
-    ../../services/open-webui.nix
-    # ../../services/kubicek.nix
+    # ../../services/open-webui.nix | because dependency fail and also for now unused
+    # ../../services/kubicek.nix | my classmates saw ts
     ../../services/immich.nix
     ../../services/vault.nix
     ../../services/sync/server.nix

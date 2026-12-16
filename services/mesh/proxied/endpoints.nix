@@ -34,9 +34,9 @@ in
   #ledfx = {
   #  address = nas "ledfx";
   #};
-  chat = {
-    address = nas "open-webui";
-  };
+  # chat = {
+  #   address = nas "open-webui";
+  # };
   karakeep = {
     address = nas "karakeep";
   };

@@ -11,7 +11,7 @@ let
     sops-nix
     home-manager
     nixdiag
-    nix-darwin
+    # nix-darwin
     ;
 
   homeManagerConfig = profile: {
@@ -86,31 +86,31 @@ let
       modules = linuxModules hostName host;
     };
 
-  mkDarwin =
-    hostName:
-    {
-      targetModule,
-      profile,
-      extraModules ? [ ],
-    }:
-    nix-darwin.lib.darwinSystem {
-      specialArgs = specialArgs profile;
-      modules = [
-        { networking.hostName = hostName; }
-        (nodesModule hostName)
-        targetModule
-        sops-nix.darwinModules.sops
-        home-manager.darwinModules.home-manager
-        (homeManagerConfig profile)
-        (sopsModule hostName)
-      ]
-      ++ extraModules;
-    };
+  # mkDarwin =
+  #   hostName:
+  #   {
+  #     targetModule,
+  #     profile,
+  #     extraModules ? [ ],
+  #   }:
+  #   nix-darwin.lib.darwinSystem {
+  #     specialArgs = specialArgs profile;
+  #     modules = [
+  #       { networking.hostName = hostName; }
+  #       (nodesModule hostName)
+  #       targetModule
+  #       sops-nix.darwinModules.sops
+  #       home-manager.darwinModules.home-manager
+  #       (homeManagerConfig profile)
+  #       (sopsModule hostName)
+  #     ]
+  #     ++ extraModules;
+  #   };
 in
 {
   inherit
     mkSystem
-    mkDarwin
+    # mkDarwin
     linuxModules
     specialArgs
     ;

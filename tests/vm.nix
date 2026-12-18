@@ -53,7 +53,10 @@ in
   config = {
     vm.skip =
       lib.attrNames config.virtualisation.oci-containers.containers
-      ++ lib.optional (config.security.acme.certs != { }) "acme-order-renew"
+      ++ lib.optionals (config.security.acme.certs != { }) [
+        "acme-account"
+        "acme-order-renew"
+      ]
       ++ lib.optional config.services.sunshine.enable "sunshine"
       ++ lib.optional (config.services.comin.enable or false) "comin";
 

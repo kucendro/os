@@ -77,7 +77,7 @@
           ControlPath = "~/.ssh/master-%r@%n:%p";
           ControlPersist = "no";
         };
-        mac.User = me.name;
+        # mac.User = me.name;
         # stockholm.User = me.name;
         edge.User = me.name;
       };

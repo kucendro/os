@@ -37,12 +37,6 @@ in
   flashcards = {
     address = nas "anki-sync-server";
   };
-  n8n = {
-    address = nas "n8n";
-  };
-  windmill = {
-    address = nas "windmill";
-  };
   sync = {
     address = nas "syncthing-gui";
   };

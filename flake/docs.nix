@@ -14,12 +14,9 @@ in
 nixdiag.lib.mkDocs {
   inherit pkgs;
   flake = self;
-  title = "Ondřej's infrastructure";
+  title = "Personal infrastructure";
   indexPage = ../wiki/index.md;
   theme = "dark";
-  extraPages = {
-    # Termux = "${termux}/termux.md";
-  };
   extraAssets = {
     "img/boot.png" = ../display/boot.png;
     "img/nixdiag.svg" = "${nixdiag}/assets/logo.svg";
@@ -27,4 +24,5 @@ nixdiag.lib.mkDocs {
     "papers/maturita/pdf/main.pdf" = ../papers/maturita/pdf/main.pdf;
   };
   closures = true;
+
 }

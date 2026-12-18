@@ -62,6 +62,8 @@ in
 
         animations.enabled = true;
 
+        render.cm_auto_hdr = 0;
+
         dwindle = {
           preserve_split = true;
           smart_split = true;

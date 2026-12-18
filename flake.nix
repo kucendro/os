@@ -127,16 +127,16 @@
 
       };
 
-      darwinHosts = {
+      # darwinHosts = {
+      #
+      #   mac = {
+      #     profile = "darwin";
+      #     targetModule = ./hosts/mac;
+      #   };
+      #
+      # };
 
-        mac = {
-          profile = "darwin";
-          targetModule = ./hosts/mac;
-        };
-
-      };
-
-      hostNames = builtins.attrNames nixosHosts ++ builtins.attrNames darwinHosts;
+      hostNames = builtins.attrNames nixosHosts; # ++ builtins.attrNames darwinHosts;
 
       inherit
         (import ./lib/mk-system.nix {
@@ -148,7 +148,7 @@
             ;
         })
         mkSystem
-        mkDarwin
+        # mkDarwin
         linuxModules
         specialArgs
         ;
@@ -158,7 +158,7 @@
     {
       nixosConfigurations = nixpkgs.lib.mapAttrs mkSystem nixosHosts;
 
-      darwinConfigurations = nixpkgs.lib.mapAttrs mkDarwin darwinHosts;
+      # darwinConfigurations = nixpkgs.lib.mapAttrs mkDarwin darwinHosts;
 
       deploy = import ./flake/deploy.nix {
         inherit deploy-rs me self;

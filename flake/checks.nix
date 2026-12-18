@@ -64,7 +64,7 @@ in
         touch $out
       '';
 
-  darwin = builtins.deepSeq (lib.mapAttrs (_: cfg: cfg.system.drvPath) self.darwinConfigurations) (
-    pkgs.runCommand "darwin" { } "touch $out"
-  );
+  # darwin = builtins.deepSeq (lib.mapAttrs (_: cfg: cfg.system.drvPath) self.darwinConfigurations) (
+  #   pkgs.runCommand "darwin" { } "touch $out"
+  # );
 }

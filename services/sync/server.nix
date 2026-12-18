@@ -43,7 +43,7 @@ in
             devices = [
               "nixbook"
               "fold"
-              "mac"
+              # "mac"
             ];
           };
         in

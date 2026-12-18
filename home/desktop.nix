@@ -10,6 +10,7 @@ in
     kdeconnect = {
       enable = true;
       indicator = true;
+      customDevices = [ "100.64.0.3" ];
     };
 
     kdeconnectRunCommands.commands = {

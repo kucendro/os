@@ -13,11 +13,8 @@
     [
       glib
       vial
-      audacity
       element-desktop
-      # davinci-resolve
       telegram-desktop
-      music-assistant-desktop
       blender
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
       wl-clipboard
@@ -26,7 +23,6 @@
       fuzzel
       nautilus
       loupe
-      spotify
       qdirstat
       gpu-screen-recorder
       moonlight-qt
@@ -49,6 +45,7 @@
       slurp
       anki
       jupyter
+      tor
     ]
     ++ lib.attrValues (import ../packages/artcraft.nix { inherit pkgs lib; });
 

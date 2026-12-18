@@ -66,7 +66,10 @@
 
   programs = {
     evince.enable = true;
-    kdeconnect.enable = true;
+    kdeconnect = {
+      enable = true;
+      openFirewall = false;
+    };
     yubikey-manager.enable = true;
   };
 

@@ -28,12 +28,6 @@ in
   # cameras = {
   #   address = nas "frigate";
   # };
-  qore = {
-    address = nas "qore";
-  };
-  #ledfx = {
-  #  address = nas "ledfx";
-  #};
   # chat = {
   #   address = nas "open-webui";
   # };
@@ -49,12 +43,6 @@ in
   windmill = {
     address = nas "windmill";
   };
-  #shelf = {
-  #  address = nas "calibre-web";
-  #};
-  #remarkable = {
-  #  address = nas "rmfakecloud";
-  #};
   sync = {
     address = nas "syncthing-gui";
   };
@@ -66,7 +54,4 @@ in
     address = nas "opencode";
     extraConfig = "proxy_buffering off;";
   };
-  # kubicek = {
-  #   address = nas "kubicek";
-  # };
 }

@@ -31,6 +31,5 @@ repetitive processes.</samp>
 ### Metrics
 
 [![Closure size by host](https://infra.kucendro.dev/closures.svg)](https://infra.kucendro.dev/closures.html)
-[![Closure size by host](https://infra.kucendro.dev/inputs.svg)](https://infra.kucendro.dev/inputs.html)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://infra.kucendro.dev/graphs/deploy-duration?last=14d&amp;theme=dark"><img src="https://infra.kucendro.dev/graphs/deploy-duration?last=14d" alt="Deploy CI duration"></picture>

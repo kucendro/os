@@ -23,11 +23,14 @@ repetitive processes.</samp>
 
 ### Status
 
-![services](https://img.shields.io/endpoint?url=https%3A%2F%2Fedge.kucendro.dev%2Fmetrics%2Fuptime.json)
-![edge](https://img.shields.io/endpoint?url=https%3A%2F%2Fedge.kucendro.dev%2Fmetrics%2Fedge.json)
-![devices](https://img.shields.io/endpoint?url=https%3A%2F%2Fedge.kucendro.dev%2Fmetrics%2Fdevices.json)
+![services](https://infra.kucendro.dev/badges/services)
+![devices](https://infra.kucendro.dev/badges/devices)
+![deploy](https://infra.kucendro.dev/badges/deploy)
+![ci](https://infra.kucendro.dev/badges/ci)
 
 ### Metrics
 
 [![Closure size by host](https://infra.kucendro.dev/closures.svg)](https://infra.kucendro.dev/closures.html)
 [![Closure size by host](https://infra.kucendro.dev/inputs.svg)](https://infra.kucendro.dev/inputs.html)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://infra.kucendro.dev/graphs/deploy-duration?last=14d&amp;theme=dark"><img src="https://infra.kucendro.dev/graphs/deploy-duration?last=14d" alt="Deploy CI duration"></picture>

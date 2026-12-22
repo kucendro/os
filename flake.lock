@@ -419,27 +419,6 @@
         "type": "github"
       }
     },
-    "noctalia": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797880384,
-        "narHash": "sha256-tZXP8XZSMiMuZqwcfOG624w2TnzwPvjw+XQy3TlAx2c=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "rev": "454e206ebf0303e69e9ad491cd95cf00dbd01055",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "ref": "cachix",
-        "repo": "noctalia",
-        "type": "github"
-      }
-    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -498,7 +477,6 @@
         "nixdiag": "nixdiag",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs_2",
-        "noctalia": "noctalia",
         "portfolio": "portfolio",
         "scry": "scry",
         "secrets": "secrets",

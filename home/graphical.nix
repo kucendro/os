@@ -2,7 +2,6 @@
   config,
   pkgs,
   lib,
-  inputs,
   ...
 }:
 {
@@ -16,7 +15,6 @@
       element-desktop
       telegram-desktop
       blender
-      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
       wl-clipboard
       wtype
       rofimoji

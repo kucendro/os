@@ -7,11 +7,6 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix/";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";

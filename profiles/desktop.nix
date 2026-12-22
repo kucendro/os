@@ -92,6 +92,7 @@
     google-chrome
     clickhouse
     kdePackages.qttools
+    kdePackages.kalgebra
     witr
     beeper
     setxkbmap

@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   me,
@@ -9,11 +10,11 @@ let
   pushgatewayPort = 9091;
   duration = 5;
 
-  targets = {
-    nas = "nas.${me.domains.mesh}";
-    nixbook = "nixbook.${me.domains.mesh}";
-    mac = "mac.${me.domains.mesh}";
-  };
+  targets = lib.mapAttrs (name: _: "${name}.${me.domains.mesh}") (
+    lib.filterAttrs (
+      name: node: name != config.networking.hostName && node.mesh.ports ? iperf3
+    ) config.nodes
+  );
 
   targetLines = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: host: ''["${name}"]="${host}"'') targets

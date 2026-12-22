@@ -30,7 +30,7 @@ let
     mosh
     tmux
     neovim
-    nvtop
+    nvtopPackages.full
   ];
 
   contents = devPackages ++ baseLibs ++ glue;

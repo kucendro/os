@@ -10,6 +10,8 @@
 {
   imports = [ inputs.comin.nixosModules.comin ];
 
+  nixpkgs.overlays = [ inputs.comin.overlays.default ];
+
   services.comin = import ./settings.nix {
     inherit
       config
